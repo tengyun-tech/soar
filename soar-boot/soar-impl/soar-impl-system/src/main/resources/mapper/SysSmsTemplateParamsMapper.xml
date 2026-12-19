@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soar.system.mapper.SysSmsTemplateParamsMapper">
+    
+    <resultMap type="com.soar.system.domain.SysSmsTemplateParams" id="SysSmsTemplateParamsResult">
+        <id column="id" property="id"/>
+        <result column="template_param_id" property="templateParamId"/>
+        <result column="template_id" property="templateId"/>
+        <result column="param_name" property="paramName"/>
+        <result column="param_type" property="paramType"/>
+        <result column="description" property="description"/>
+        <result column="created_by" property="createdBy"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_by" property="updatedBy"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+         id, template_param_id, template_id, param_name, param_type, description, created_by, created_at, updated_by, updated_at</sql>
+    <sql id="Base_Column_List_Combine">
+         t1.id, t1.template_param_id, t1.template_id, t1.param_name, t1.param_type, t1.description, t1.created_by, t1.created_at, t1.updated_by, t1.updated_at</sql>
+    <select id="selectById" parameterType="Long" resultMap="SysSmsTemplateParamsResult">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_sms_template_params
+        where id = #{id}
+    </select>
+    
+    <select id="selectList" resultMap="SysSmsTemplateParamsResult">
+        select
+        <include refid="Base_Column_List_Combine"/>
+        from sys_sms_template_params t1
+        <where>
+            <if test="templateId != null and templateId != ''"> and t1.template_id = #{templateId}</if>
+            <if test="paramName != null and paramName != ''"> and t1.param_name like concat('%', #{paramName}, '%')</if>
+            <if test="paramType != null and paramType != ''"> and t1.param_type = #{paramType}</if>
+        </where>
+    </select>
+    
+    <insert id="insert" parameterType="com.soar.system.domain.SysSmsTemplateParams">
+        insert into sys_sms_template_params
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null">id,</if>
+			<if test="templateParamId != null and templateParamId != ''">template_param_id,</if>
+			<if test="templateId != null and templateId != ''">template_id,</if>
+			<if test="paramName != null and paramName != ''">param_name,</if>
+			<if test="paramType != null and paramType != ''">param_type,</if>
+			<if test="description != null and description != ''">description,</if>
+			<if test="createdBy != null">created_by,</if>
+			<if test="createdAt != null">created_at,</if>
+			<if test="updatedBy != null">updated_by,</if>
+			<if test="updatedAt != null">updated_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="templateParamId != null and templateParamId != ''">#{templateParamId},</if>
+            <if test="templateId != null and templateId != ''">#{templateId},</if>
+            <if test="paramName != null and paramName != ''">#{paramName},</if>
+            <if test="paramType != null and paramType != ''">#{paramType},</if>
+            <if test="description != null and description != ''">#{description},</if>
+            <if test="createdBy != null">#{createdBy},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+            <if test="updatedBy != null">#{updatedBy},</if>
+            <if test="updatedAt != null">#{updatedAt},</if>
+        </trim>
+    </insert>
+	 
+    <update id="updateById" parameterType="com.soar.system.domain.SysSmsTemplateParams">
+        update sys_sms_template_params
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="templateParamId != null and templateParamId != ''">template_param_id = #{templateParamId},</if>
+            <if test="templateId != null and templateId != ''">template_id = #{templateId},</if>
+            <if test="paramName != null and paramName != ''">param_name = #{paramName},</if>
+            <if test="paramType != null and paramType != ''">param_type = #{paramType},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="createdBy != null">created_by = #{createdBy},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="updatedBy != null">updated_by = #{updatedBy},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+	
+    <delete id="deleteById" parameterType="Long">
+        delete from sys_sms_template_params where id = #{id}
+    </delete>
+	
+    <delete id="deleteByIds" parameterType="java.util.List">
+        delete from sys_sms_template_params where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+        #{id}
+        </foreach>
+    </delete>
+
+    <delete id="deleteByTemplateId" parameterType="String">
+        delete from sys_sms_template_params where template_id = #{templateId}
+    </delete>
+    
+</mapper>

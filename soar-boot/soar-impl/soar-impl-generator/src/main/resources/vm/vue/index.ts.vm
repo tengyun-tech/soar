@@ -1,0 +1,54 @@
+import http from '@soar/shared/utils/http';
+
+/**
+ * 获取${functionName}列表
+ * @param params
+ * @returns {*|Promise<any>}
+ */
+export function get${BusinessName}List(params?: any) {
+#foreach ($column in $queryColumns)
+#if($column.htmlType=="datetime" && $column.queryType == "BETWEEN")
+    if(params.${column.javaField} && params.${column.javaField}.length==2) {
+        params.${column.javaField}Start = params.${column.javaField}[0];
+        params.${column.javaField}End = params.${column.javaField}[1];
+    }
+#end
+#end
+    return http.get('${moduleName}/${businessname}/list', params);
+}
+
+/**
+ * 根据ID获取${functionName}
+ * @param ${pkColumn.javaField}
+ * @returns {*|Promise<any>}
+ */
+export function byid${BusinessName}(${pkColumn.javaField}:any) {
+    return http.get('${moduleName}/${businessname}/byid', {${pkColumn.javaField}});
+}
+
+/**
+ * 删除${functionName}
+ * @param ${pkColumn.javaField}s
+ * @returns {*|Promise<any>}
+ */
+export function remove${BusinessName}(${pkColumn.javaField}s:any) {
+    return http.delete('${moduleName}/${businessname}/remove', {${pkColumn.javaField}s});
+}
+
+/**
+ * 修改${functionName}
+ * @param data
+ * @returns {*|Promise<any>}
+ */
+export function update${BusinessName}(data: any) {
+    return http.put('${moduleName}/${businessname}/edit', data);
+}
+
+/**
+ * 新增${functionName}
+ * @param data
+ * @returns {*|Promise<any>}
+ */
+export function add${BusinessName}(data: any) {
+    return http.post("${moduleName}/${businessname}/add", data);
+}

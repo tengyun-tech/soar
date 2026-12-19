@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soar.system.mapper.SysNoticeRecvMapper">
+    
+    <resultMap type="com.soar.system.domain.SysNoticeRecv" id="SysNoticeRecvResult">
+        <id column="id" property="id"/>
+        <result column="notice" property="notice"/>
+        <result column="user_id" property="userId"/>
+        <result column="user_name" property="userName"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">id, notice, user_id</sql>
+    <sql id="Base_Column_List_Combine">t1.id, t1.notice, t1.user_id, t2.name as userName</sql>
+    <select id="selectById" parameterType="Long" resultMap="SysNoticeRecvResult">
+        select
+        <include refid="Base_Column_List_Combine"/>
+        from sys_notice_recv t1, sys_user t2
+        where
+            t1.user_id = t2.id
+            and t1.id = #{id}
+    </select>
+    
+    <select id="selectList" resultMap="SysNoticeRecvResult">
+        select
+        <include refid="Base_Column_List_Combine"/>
+        from sys_notice_recv t1,sys_user t2
+        <where>
+            t1.user_id = t2.id
+            <if test="notice != null"> and t1.notice = #{notice}</if>
+            <if test="userId != null"> and t1.userId = #{userId}</if>
+        </where>
+    </select>
+    
+    <insert id="insert" parameterType="com.soar.system.domain.SysNoticeRecv">
+        insert into sys_notice_recv
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null">id,</if>
+			<if test="notice != null">notice,</if>
+			<if test="userId != null">user_id,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="notice != null">#{notice},</if>
+            <if test="userId != null">#{userId},</if>
+        </trim>
+    </insert>
+	 
+    <update id="updateById" parameterType="com.soar.system.domain.SysNoticeRecv">
+        update sys_notice_recv
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="notice != null">notice = #{notice},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+        </trim>
+        where id = #{id}
+    </update>
+	
+    <delete id="deleteById" parameterType="Long">
+        delete from sys_notice_recv where id = #{id}
+    </delete>
+	
+    <delete id="batchDelete" parameterType="Long">
+        delete from sys_notice_recv where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+        #{id}
+        </foreach>
+    </delete>
+
+    <delete id="deleteByNotice" parameterType="Long">
+        delete from sys_notice_recv where notice = #{notice}
+    </delete>
+</mapper>

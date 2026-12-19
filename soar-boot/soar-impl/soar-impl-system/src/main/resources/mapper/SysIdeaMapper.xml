@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soar.system.mapper.SysIdeaMapper">
+    
+    <resultMap type="com.soar.system.domain.SysIdea" id="SysIdeaResult">
+        <id column="id" property="id"/>
+        <result column="idea_type" property="type"/>
+        <result column="content" property="content"/>
+        <result column="contact" property="contact"/>
+        <result column="img" property="img"/>
+        <result column="status" property="status"/>
+        <result column="created_by" property="createdBy"/>
+        <result column="created_by_name" property="createByName"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_by" property="updatedBy"/>
+        <result column="updated_by_name" property="updateByName"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+         id, idea_type, content, contact, img, status, created_by, created_at, updated_by, updated_at	</sql>
+    <sql id="Base_Column_List_Combine">
+         t1.id, t1.idea_type, t1.content, t1.contact, t1.img, t1.status, t1.created_by, t1.created_at, t1.updated_by, t1.updated_at    </sql>
+    <select id="selectById" parameterType="Long" resultMap="SysIdeaResult">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_idea
+        where id = #{id}
+    </select>
+
+    <select id="selectList" resultMap="SysIdeaResult">
+        select
+        <include refid="Base_Column_List_Combine"/>, t2.user_name as created_by_name
+        from sys_idea t1
+            left join sys_user t2 on t1.created_by = t2.id
+        <where>
+            <if test="type != null and type != ''"> and t1.idea_type = #{type}</if>
+            <if test="content != null and content != ''"> and t1.content like concat('%',#{content},'%')</if>
+            <if test="contact != null and contact != ''"> and t1.contact like concat('%',#{contact},'%')</if>
+            <if test="status != null"> and t1.status = #{status}</if>
+            <if test="createdBy != null">and t1.created_by = #{createdBy}</if>
+        </where>
+    </select>
+    
+    <insert id="insert" parameterType="com.soar.system.domain.SysIdea">
+        insert into sys_idea
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null">id,</if>
+			<if test="type != null and type != ''">type,</if>
+			<if test="content != null and content != ''">content,</if>
+			<if test="contact != null and contact != ''">contact,</if>
+			<if test="img != null and img != ''">img,</if>
+			<if test="status != null">status,</if>
+			<if test="createdBy != null">created_by,</if>
+			<if test="createdAt != null">created_at,</if>
+			<if test="updatedBy != null">updated_by,</if>
+			<if test="updatedAt != null">updated_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="type != null and type != ''">#{type},</if>
+            <if test="content != null and content != ''">#{content},</if>
+            <if test="contact != null and contact != ''">#{contact},</if>
+            <if test="img != null and img != ''">#{img},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createdBy != null">#{createdBy},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+            <if test="updatedBy != null">#{updatedBy},</if>
+            <if test="updatedAt != null">#{updatedAt},</if>
+        </trim>
+    </insert>
+	 
+    <update id="updateById" parameterType="com.soar.system.domain.SysIdea">
+        update sys_idea
+        <trim prefix="SET" suffixOverrides=",">
+                        <if test="type != null">idea_type = #{type},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="contact != null">contact = #{contact},</if>
+            <if test="img != null">img = #{img},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createdBy != null">created_by = #{createdBy},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="updatedBy != null">updated_by = #{updatedBy},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+	
+    <delete id="deleteById" parameterType="Long">
+        delete from sys_idea where id = #{id}
+    </delete>
+	
+    <delete id="deleteByIds" parameterType="java.lang.Long">
+        delete from sys_idea where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+        #{id}
+        </foreach>
+    </delete>
+    
+</mapper>

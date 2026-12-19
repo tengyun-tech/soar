@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.soar</groupId>
+        <artifactId>soar-boot</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>soar-impl</artifactId>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>soar-impl-common</module>
+        <module>soar-impl-db</module>
+        <module>soar-impl-crypto</module>
+        <module>soar-impl-auth</module>
+        <module>soar-impl-system</module>
+        <module>soar-impl-system-api</module>
+        <module>soar-impl-core</module>
+        <module>soar-impl-kaptcha</module>
+        <module>soar-impl-sms</module>
+        <module>soar-impl-generator</module>
+        <module>soar-impl-cache</module>
+        <module>soar-impl-fstore</module>
+        <module>soar-impl-web</module>
+        <module>soar-impl-util</module>
+        <module>soar-impl-job</module>
+        <module>soar-impl-keycloak</module>
+        <module>soar-impl-gpt</module>
+        <module>soar-impl-report</module>
+    </modules>
+</project>

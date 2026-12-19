@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soar.system.mapper.SysAppMapper">
+
+    <resultMap type="com.soar.system.domain.SysApp" id="SysAppResult">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="appid" column="appid"/>
+        <result property="appkey" column="appkey"/>
+        <result property="prikey" column="prikey"/>
+        <result property="pubkey" column="pubkey"/>
+        <result property="platprikey" column="platprikey"/>
+        <result property="platpubkey" column="platpubkey"/>
+        <result property="type" column="app_type"/>
+        <result property="qrcode" column="qrcode"/>
+        <result property="aboutUs" column="about_us"/>
+        <result property="registerProtocol" column="register_protocol"/>
+        <result property="privacyProtocol" column="privacy_protocol"/>
+        <result property="validCode" column="valid_code"/>
+        <result property="contactUser" column="contact_user"/>
+        <result property="contactPhone" column="contact_phone"/>
+        <result property="desp" column="description"/>
+        <result property="version" column="version"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="createdBy" column="created_by"/>
+        <result property="updatedAt" column="updated_at"/>
+        <result property="updatedBy" column="updated_by"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, name, appid, appkey, prikey, pubkey, platprikey, platpubkey, app_type,qrcode,about_us,register_protocol,privacy_protocol, valid_code, contact_user, contact_phone, description,version, created_at, created_by,updated_at,updated_by
+    </sql>
+    <select id="selectById" parameterType="Long" resultMap="SysAppResult">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_app
+        where id = #{id}
+    </select>
+
+    <select id="selectList" parameterType="com.soar.system.domain.SysApp" resultMap="SysAppResult">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_app
+        <where>
+            <if test="id != null">and id = #{id}</if>
+            <if test="name != null and name != ''">and name = #{name}</if>
+            <if test="appid != null and appid != ''">and appid = #{appid}</if>
+            <if test="appkey != null and appkey != ''">and appkey = #{appkey}</if>
+            <if test="prikey != null and prikey != ''">and prikey = #{prikey}</if>
+            <if test="pubkey != null and pubkey != ''">and pubkey = #{pubkey}</if>
+            <if test="platprikey != null and platprikey != ''">and platprikey = #{platprikey}</if>
+            <if test="platpubkey != null and platpubkey != ''">and platpubkey = #{platpubkey}</if>
+            <if test="type != null and type != ''">and app_app_type = #{type}</if>
+            <if test="validCode != null">and valid_code = #{validCode}</if>
+            <if test="contactUser != null and contactUser != ''">and contact_user = #{contactUser}</if>
+            <if test="contactPhone != null and contactPhone != ''">and contact_phone = #{contactPhone}</if>
+            <if test="desp != null and desp != ''">and description = #{desp}</if>
+            <if test="createdAt != null">and created_at = #{createdAt}</if>
+            <if test="createdBy != null">and created_by = #{createdBy}</if>
+            <if test="updatedAt != null">and updated_at = #{updatedAt}</if>
+            <if test="updatedBy != null">and updated_by = #{updatedBy}</if>
+        </where>
+    </select>
+
+    <insert id="insert" parameterType="com.soar.system.domain.SysApp">
+        insert into sys_app
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="name != null and name != ''">name,</if>
+            <if test="appid != null and appid != ''">appid,</if>
+            <if test="appkey != null and appkey != ''">appkey,</if>
+            <if test="prikey != null and prikey != ''">prikey,</if>
+            <if test="pubkey != null and pubkey != ''">pubkey,</if>
+            <if test="platprikey != null and platprikey != ''">platprikey,</if>
+            <if test="platpubkey != null and platpubkey != ''">platpubkey,</if>
+            <if test="type != null and type != ''">app_type,</if>
+            <if test="qrcode != null and qrcode != ''">qrcode,</if>
+            <if test="aboutUs != null and aboutUs != ''">about_us,</if>
+            <if test="registerProtocol != null and registerProtocol != ''">register_protocol,</if>
+            <if test="privacyProtocol != null and privacyProtocol != ''">privacy_protocol,</if>
+            <if test="validCode != null">valid_code,</if>
+            <if test="contactUser != null and contactUser != ''">contact_user,</if>
+            <if test="contactPhone != null and contactPhone != ''">contact_phone,</if>
+            <if test="desp != null and desp != ''">description,</if>
+            <if test="createdAt != null">created_at,</if>
+            <if test="createdBy != null">created_by,</if>
+            <if test="updatedAt != null">updated_at,</if>
+            <if test="updatedBy != null">updated_by,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="appid != null and appid != ''">#{appid},</if>
+            <if test="appkey != null and appkey != ''">#{appkey},</if>
+            <if test="prikey != null and prikey != ''">#{prikey},</if>
+            <if test="pubkey != null and pubkey != ''">#{pubkey},</if>
+            <if test="platprikey != null and platprikey != ''">#{platprikey},</if>
+            <if test="platpubkey != null and platpubkey != ''">#{platpubkey},</if>
+            <if test="type != null and type != ''">#{type},</if>
+            <if test="qrcode != null and qrcode != ''">#{qrcode},</if>
+            <if test="aboutUs != null and aboutUs != ''">#{aboutUs},</if>
+            <if test="registerProtocol != null and registerProtocol != ''">#{registerProtocol},</if>
+            <if test="privacyProtocol != null and privacyProtocol != ''">#{privacyProtocol},</if>
+            <if test="validCode != null">#{validCode},</if>
+            <if test="contactUser != null and contactUser != ''">#{contactUser},</if>
+            <if test="contactPhone != null and contactPhone != ''">#{contactPhone},</if>
+            <if test="desp != null and desp != ''">#{desp},</if>
+            <if test="version != null and version != ''">#{version},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+            <if test="createdBy != null">#{createdBy},</if>
+            <if test="updatedAt != null">#{updatedAt},</if>
+            <if test="updatedBy != null">#{updatedBy},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.soar.system.domain.SysApp">
+        update sys_app
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null">name = #{name},</if>
+            <if test="appid != null">appid = #{appid},</if>
+            <if test="appkey != null">appkey = #{appkey},</if>
+            <if test="prikey != null">prikey = #{prikey},</if>
+            <if test="pubkey != null">pubkey = #{pubkey},</if>
+            <if test="platprikey != null">platprikey = #{platprikey},</if>
+            <if test="platpubkey != null">platpubkey = #{platpubkey},</if>
+            <if test="type != null">app_type = #{type},</if>
+            <if test="qrcode != null">qrcode = #{qrcode},</if>
+            <if test="aboutUs != null">about_us = #{aboutUs},</if>
+            <if test="registerProtocol != null">register_protocol = #{registerProtocol},</if>
+            <if test="privacyProtocol != null">privacy_protocol = #{privacyProtocol},</if>
+            <if test="validCode != null">valid_code = #{validCode},</if>
+            <if test="contactUser != null">contact_user = #{contactUser},</if>
+            <if test="contactPhone != null">contact_phone = #{contactPhone},</if>
+            <if test="desp != null">description = #{desp},</if>
+            <if test="version != null">version = #{version},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="createdBy != null">created_by = #{createdBy},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+            <if test="updatedBy != null">updated_by = #{updatedBy},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="Long">
+        delete
+        from sys_app
+        where id = #{id}
+    </delete>
+
+    <delete id="deleteByIds" parameterType="Long">
+        delete from sys_app where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="selectByAppid" parameterType="String" resultMap="SysAppResult">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_app
+        where appid = #{appid}
+    </select>
+
+</mapper>

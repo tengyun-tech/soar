@@ -1,0 +1,48 @@
+{
+  "name": "crm-sales",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "publishConfig": {
+    "access": "restricted",
+    "tag": "latest"
+  },
+  "files": [
+    ".gitignore",
+    ".env.development",
+    ".env.test",
+    ".env.staging",
+    ".env.production",
+    "README.md",
+    "index.html",
+    "remotes.js",
+    "src",
+    "vite.config.js",
+    "tsconfig.json"
+  ],
+  "scripts": {
+    "dev": "vite --strictPort",
+    "build": "vue-tsc --noEmit && vite build",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json --composite false"
+  },
+  "dependencies": {
+    "@soar/auth": "workspace:*",
+    "@soar/component": "workspace:*",
+    "@soar/config": "workspace:*",
+    "@soar/core": "workspace:*",
+    "@soar/http": "workspace:*",
+    "@soar/shared": "workspace:*",
+    "element-plus": "^2.13.2",
+    "pinia": "^2.3.1",
+    "vue": "^3.5.27",
+    "vue-router": "^4.6.4"
+  },
+  "devDependencies": {
+    "@types/node": "25.3.0",
+    "@vitejs/plugin-vue": "^6.0.4",
+    "@soar/build": "workspace:*",
+    "typescript": "^5.9.3",
+    "vite": "7.1.7",
+    "vue-tsc": "^3.2.4"
+  }
+}

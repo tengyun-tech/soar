@@ -1,0 +1,38 @@
+groups:
+  - name: soar-backend-http
+    rules:
+      - alert: SoarBackendHighErrorRate
+        expr: |
+          sum(rate(soar_http_requests_total{status=~"5.."}[5m])) /
+          clamp_min(sum(rate(soar_http_requests_total[5m])), 0.001) > 0.05
+        for: 10m
+        labels:
+          severity: warning
+          service: soar-backend
+        annotations:
+          summary: "Soar backend HTTP 5xx error rate is above 5%"
+          description: "Map the runtime `soar.http.requests` counter to `soar_http_requests_total` before enabling this alert."
+
+      - alert: SoarBackendSlowRequests
+        expr: |
+          sum(rate(soar_http_audit_slow_requests_total{threshold="100ms"}[5m])) > 0
+        for: 15m
+        labels:
+          severity: warning
+          service: soar-backend
+        annotations:
+          summary: "Soar backend slow-request audit sample exceeded the 100ms threshold"
+          description: "This sample assumes HTTP audit events with `durationMs >= 100` are aggregated into `soar_http_audit_slow_requests_total`."
+
+  - name: soar-frontend-telemetry
+    rules:
+      - alert: SoarFrontendRuntimeErrors
+        expr: |
+          sum(rate(frontend_telemetry_events_total{kind="error"}[5m])) > 0
+        for: 10m
+        labels:
+          severity: warning
+          service: soar-frontend
+        annotations:
+          summary: "Soar frontend runtime errors were captured in telemetry"
+          description: "Use this sample after the frontend `page_view / error / performance` events are bridged into a metrics pipeline."

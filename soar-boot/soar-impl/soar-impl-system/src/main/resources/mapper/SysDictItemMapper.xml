@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soar.system.mapper.SysDictItemMapper">
+    
+    <resultMap type="com.soar.system.domain.SysDictItem" id="SysDictItemResult">
+        <id column="id" property="id"/>
+        <result column="dict_id" property="dictId"/>
+        <result column="item_code" property="itemCode"/>
+        <result column="item_name" property="itemName"/>
+        <result column="parent_id" property="parentId"/>
+        <result column="parent_name" property="parentName"/>
+        <result column="sort_no" property="sortNo"/>
+        <result column="status" property="status"/>
+        <result column="remark" property="remark"/>
+        <result column="created_by" property="createdBy"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_by" property="updatedBy"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+         id, dict_id, item_code, item_name, parent_id, sort_no, status, remark, created_by, created_at, updated_by, updated_at	</sql>
+    <sql id="Base_Column_List_Combine">
+         t1.id, t1.dict_id, t1.item_code, t1.item_name, t1.parent_id, t1.sort_no, t1.status, t1.remark, t1.created_by, t1.created_at, t1.updated_by, t1.updated_at    </sql>
+    <select id="selectById" resultMap="SysDictItemResult">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_dict_item
+        where id = #{id}
+    </select>
+    
+    <select id="selectList" resultMap="SysDictItemResult">
+        select
+        <include refid="Base_Column_List_Combine"/>, t2.item_name as parent_name
+        from sys_dict_item t1 left join sys_dict_item t2 on t1.parent_id = t2.id
+        <where>
+            <if test="dictId != null"> and t1.dict_id = #{dictId}</if>
+            <if test="itemCode != null and itemCode != ''"> and t1.item_code = #{itemCode}</if>
+            <if test="itemName != null and itemName != ''"> and t1.item_name like concat('%',#{itemName},'%')</if>
+            <if test="parentId != null and parentId != ''"> and t1.parent_id = #{parentId}</if>
+            <if test="status != null"> and t1.status = #{status}</if>
+        </where>
+    </select>
+    <select id="selectByDictId" resultMap="SysDictItemResult">
+        select
+        <include refid="Base_Column_List_Combine"/>, t2.item_name as parent_name
+        from sys_dict_item t1 left join sys_dict_item t2 on t1.parent_id = t2.id
+        where
+            t1.dict_id = #{dictId}
+    </select>
+
+    <insert id="insert" parameterType="com.soar.system.domain.SysDictItem">
+        insert into sys_dict_item
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null">id,</if>
+			<if test="dictId != null">dict_id,</if>
+			<if test="itemCode != null and itemCode != ''">item_code,</if>
+			<if test="itemName != null and itemName != ''">item_name,</if>
+			<if test="parentId != null and parentId != ''">parent_id,</if>
+			<if test="sortNo != null">sort_no,</if>
+			<if test="status != null">status,</if>
+			<if test="remark != null and remark != ''">remark,</if>
+			<if test="createdBy != null">created_by,</if>
+			<if test="createdAt != null">created_at,</if>
+			<if test="updatedBy != null">updated_by,</if>
+			<if test="updatedAt != null">updated_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="dictId != null">#{dictId},</if>
+            <if test="itemCode != null and itemCode != ''">#{itemCode},</if>
+            <if test="itemName != null and itemName != ''">#{itemName},</if>
+            <if test="parentId != null and parentId != ''">#{parentId},</if>
+            <if test="sortNo != null">#{sortNo},</if>
+            <if test="status != null">#{status},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="createdBy != null">#{createdBy},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+            <if test="updatedBy != null">#{updatedBy},</if>
+            <if test="updatedAt != null">#{updatedAt},</if>
+        </trim>
+    </insert>
+	 
+    <update id="updateById" parameterType="com.soar.system.domain.SysDictItem">
+        update sys_dict_item
+        <trim prefix="SET" suffixOverrides=",">
+            parent_id = #{parentId},
+            <if test="dictId != null">dict_id = #{dictId},</if>
+            <if test="itemCode != null">item_code = #{itemCode},</if>
+            <if test="itemName != null">item_name = #{itemName},</if>
+            <if test="sortNo != null">sort_no = #{sortNo},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createdBy != null">created_by = #{createdBy},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="updatedBy != null">updated_by = #{updatedBy},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+	
+    <delete id="deleteById">
+        delete from sys_dict_item where id = #{id}
+    </delete>
+	
+    <delete id="deleteByIds" parameterType="java.util.List">
+        delete from sys_dict_item where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+        #{id}
+        </foreach>
+    </delete>
+    
+</mapper>

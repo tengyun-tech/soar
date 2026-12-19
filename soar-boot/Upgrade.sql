@@ -1,0 +1,2 @@
+ALTER TABLE sys_dept ADD org_id BIGINT NULL COMMENT '机构ID';
+ALTER TABLE sys_dept CHANGE org_id org_id BIGINT NULL COMMENT '机构ID' AFTER uid;

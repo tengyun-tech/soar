@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soar.system.mapper.SysIdeaReplyMapper">
+    
+    <resultMap type="com.soar.system.domain.SysIdeaReply" id="SysIdeaReplyResult">
+        <id column="id" property="id"/>
+        <result column="idea_id" property="idea"/>
+        <result column="content" property="content"/>
+        <result column="reply_to_id" property="replyTo"/>
+        <result column="praise" property="praise"/>
+        <result column="created_by" property="createdBy"/>
+        <result column="created_by_name" property="createByName"/>
+        <result column="created_at" property="createdAt"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+         id, idea_id, content, reply_to_id, praise, created_by, created_at	</sql>
+    <sql id="Base_Column_List_Combine">
+         t1.id, t1.idea_id, t1.content, t1.reply_to_id, t1.praise, t1.created_by, t1.created_at    </sql>
+    <select id="selectById" parameterType="Long" resultMap="SysIdeaReplyResult">
+        select
+        <include refid="Base_Column_List_Combine"/>,t2.name as created_by_name
+        from sys_idea_reply t1
+            left join sys_user t2 on t1.created_by = t2.id
+        where t1.id = #{id}
+    </select>
+    
+    <select id="selectList" resultMap="SysIdeaReplyResult">
+        select
+        <include refid="Base_Column_List_Combine"/>,t2.name as created_by_name
+        from sys_idea_reply t1
+            left join sys_user t2 on t1.created_by = t2.id
+        <where>
+            <if test="idea != null"> and t1.idea = #{idea}</if>
+            <if test="content != null and content != ''"> and t1.content = #{content}</if>
+            <if test="replyTo != null and replyTo != ''"> and t1.reply_to_id = #{replyTo}</if>
+            <if test="praise != null"> and t1.praise <![CDATA[>=]]> #{praise}</if>
+        </where>
+        order by created_at desc
+    </select>
+    
+    <insert id="insert" parameterType="com.soar.system.domain.SysIdeaReply">
+        insert into sys_idea_reply
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null">id,</if>
+			<if test="idea != null">idea,</if>
+			<if test="content != null and content != ''">content,</if>
+			<if test="replyTo != null and replyTo != ''">reply_to_id,</if>
+			<if test="praise != null">praise,</if>
+			<if test="createdBy != null">created_by,</if>
+			<if test="createdAt != null">created_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="idea != null">#{idea},</if>
+            <if test="content != null and content != ''">#{content},</if>
+            <if test="replyTo != null and replyTo != ''">#{replyTo},</if>
+            <if test="praise != null">#{praise},</if>
+            <if test="createdBy != null">#{createdBy},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+        </trim>
+    </insert>
+	 
+    <update id="updateById" parameterType="com.soar.system.domain.SysIdeaReply">
+        update sys_idea_reply
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="idea != null">idea = #{idea},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="replyTo != null">reply_to_id = #{replyTo},</if>
+            <if test="praise != null">praise = #{praise},</if>
+            <if test="createdBy != null">created_by = #{createdBy},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+	
+    <delete id="deleteById" parameterType="Long">
+        delete from sys_idea_reply where id = #{id}
+    </delete>
+	
+    <delete id="deleteByIds" parameterType="java.util.List">
+        delete from sys_idea_reply where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+        #{id}
+        </foreach>
+    </delete>
+    
+</mapper>

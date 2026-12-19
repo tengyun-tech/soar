@@ -1,0 +1,75 @@
+package ${packageName}.${moduleName}.mapper;
+
+import ${packageName}.${moduleName}.domain.${ClassName};
+import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
+#foreach ($import in $importList)
+import ${import};
+#end
+import java.util.List;
+
+/**
+ * ${functionName} 数据层
+ * 
+ * @author ${author}
+ * @date ${filetime}
+ */
+@Mapper
+public interface ${ClassName}Mapper {
+
+	/**
+     * 查询${functionName}信息
+     * 
+     * @param ${pkColumn.javaField} ${functionName}ID
+     * @return ${functionName}信息
+     */
+	${ClassName} selectById(${pkColumn.javaType} ${pkColumn.javaField});
+	
+	/**
+     * 查询${functionName}列表
+     *
+#foreach($column in $queryColumns)
+#if($column.htmlType=="datetime" && $column.queryType == "BETWEEN")
+	 * @param ${column.javaField}Start ${column.columnComment}开始
+	 * @param ${column.javaField}End ${column.columnComment}结束
+#else
+	 * @param $column.javaField $column.columnComment
+#end
+#end
+     * @return ${functionName}集合
+     */
+	List<${ClassName}> selectList(#foreach($column in $queryColumns)#if($column.htmlType=="datetime" && $column.queryType == "BETWEEN")@Param("${column.javaField}Start") $column.javaType ${column.javaField}Start,@Param("${column.javaField}End") $column.javaType ${column.javaField}End #else @Param("${column.javaField}") ${column.javaType} ${column.javaField}#end#if($velocityCount<$queryColumns.size()),#end#end);
+	
+	/**
+     * 新增${functionName}
+     * 
+     * @param ${className} ${functionName}信息
+     * @return 结果
+     */
+	int insert(${ClassName} ${className});
+	
+	/**
+     * 修改${functionName}
+     * 
+     * @param ${className} ${functionName}信息
+     * @return 结果
+     */
+	int updateById(${ClassName} ${className});
+	
+	/**
+     * 删除${functionName}
+     * 
+     * @param ${pkColumn.javaField} ${functionName}ID
+     * @return 结果
+     */
+	int deleteById(${pkColumn.javaType} ${pkColumn.javaField});
+	
+	/**
+     * 批量删除${functionName}
+     * 
+     * @param ${pkColumn.javaField}s 需要删除的数据ID
+     * @return 结果
+     */
+	int deleteByIds(${pkColumn.javaType}[] ${pkColumn.javaField}s);
+	
+}

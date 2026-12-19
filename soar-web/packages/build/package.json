@@ -1,0 +1,27 @@
+{
+  "name": "@soar/build",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./src/vite.js",
+  "exports": {
+    "./vite": {
+      "types": "./src/vite.d.ts",
+      "default": "./src/vite.js"
+    },
+    "./federation": {
+      "types": "./src/federation.d.ts",
+      "default": "./src/federation.js"
+    }
+  },
+  "private": false,
+  "publishConfig": {
+    "access": "restricted",
+    "tag": "latest"
+  },
+  "dependencies": {
+    "@soar/shared": "workspace:*",
+    "@module-federation/vite": "^1.14.2",
+    "vite": "7.1.7",
+    "vite-plugin-css-injected-by-js": "^3.5.2"
+  }
+}

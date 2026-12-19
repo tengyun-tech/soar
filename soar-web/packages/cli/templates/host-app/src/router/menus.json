@@ -1,0 +1,89 @@
+[
+  {
+    "name": "system_index",
+    "title": "系统首页",
+    "path": "/system/index",
+    "visible": false,
+    "index": true,
+    "component": "system/views/Home"
+  },
+  {
+    "name": "system",
+    "title": "系统管理",
+    "path": "/system",
+    "children": [
+      {
+        "name": "system_user",
+        "title": "用户管理",
+        "path": "/system/user",
+        "component": "system/views/system/User"
+      },
+      {
+        "name": "system_role",
+        "title": "角色管理",
+        "path": "/system/role",
+        "component": "system/views/system/Role"
+      },
+      {
+        "name": "system_dept",
+        "title": "部门管理",
+        "path": "/system/dept",
+        "component": "system/views/system/Dept"
+      },
+      {
+        "name": "system_org",
+        "title": "机构管理",
+        "path": "/system/org",
+        "component": "system/views/system/Org"
+      },
+      {
+        "name": "system_post",
+        "title": "岗位管理",
+        "path": "/system/post",
+        "component": "system/views/system/Post"
+      },
+      {
+        "name": "system_menu",
+        "title": "菜单管理",
+        "path": "/system/menu",
+        "component": "system/views/system/Menu"
+      },
+      {
+        "name": "system_dict",
+        "title": "字典管理",
+        "path": "/system/dict",
+        "component": "system/views/system/Dict"
+      },
+      {
+        "name": "system_param",
+        "title": "参数配置",
+        "path": "/system/param",
+        "component": "system/views/system/Param"
+      },
+      {
+        "name": "system_config",
+        "title": "系统配置",
+        "path": "/system/config",
+        "component": "system/views/system/Config"
+      },
+      {
+        "name": "system_notice",
+        "title": "通知公告",
+        "path": "/system/notice",
+        "component": "system/views/system/Notice"
+      },
+      {
+        "name": "system_logs",
+        "title": "操作日志",
+        "path": "/system/logs",
+        "component": "system/views/system/Logs"
+      },
+      {
+        "name": "system_login_log",
+        "title": "登录日志",
+        "path": "/system/login-log",
+        "component": "system/views/system/LoginLog"
+      }
+    ]
+  }
+]

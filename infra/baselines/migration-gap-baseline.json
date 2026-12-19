@@ -1,0 +1,11 @@
+{
+  "frontendLegacyCompatibility": {
+    "deprecatedImportCountMax": 102,
+    "filesAffectedMax": 70
+  },
+  "backendTransitionOverlap": {
+    "transitionDependencyCountMax": 29,
+    "areasAffectedMax": 16,
+    "legacyModuleDirectoryCountMax": 19
+  }
+}

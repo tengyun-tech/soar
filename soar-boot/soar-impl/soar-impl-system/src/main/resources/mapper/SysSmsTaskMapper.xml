@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soar.system.mapper.SysSmsTaskMapper">
+    
+    <resultMap type="com.soar.system.domain.SysSmsTask" id="SysSmsTaskResult">
+        <id column="id" property="id"/>
+        <result column="task_id" property="taskId"/>
+        <result column="task_name" property="taskName"/>
+        <result column="template_id" property="templateId"/>
+        <result column="template_params_data" property="templateParamsData"/>
+        <result column="recipient_phone" property="recipientPhone"/>
+        <result column="status" property="status"/>
+        <result column="delayed_state" property="delayedState"/>
+        <result column="delayed_time" property="delayedTime"/>
+        <result column="created_by" property="createdBy"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_by" property="updatedBy"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+         id, task_id, template_id, template_params_data, task_name, recipient_phone, status, delayed_state, delayed_time, created_by, created_at, updated_by, updated_at</sql>
+    <sql id="Base_Column_List_Combine">
+         t1.id, t1.task_id, t1.template_id, t1.task_name, t1.template_params_data, t1.recipient_phone, t1.status, t1.delayed_state, t1.delayed_time, t1.created_by, t1.created_at, t1.updated_by, t1.updated_at</sql>
+    <select id="selectById" parameterType="Long" resultMap="SysSmsTaskResult">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_sms_task
+        where id = #{id}
+    </select>
+    
+    <select id="selectList" resultMap="SysSmsTaskResult">
+        select
+        <include refid="Base_Column_List_Combine"/>
+        from sys_sms_task t1
+        <where>
+            <if test="taskName != null and taskName != ''"> and t1.task_name like concat('%', #{taskName}, '%')</if>
+            <if test="status != null and status != ''"> and t1.status = #{status}</if>
+        </where>
+    </select>
+    
+    <insert id="insert" parameterType="com.soar.system.domain.SysSmsTask">
+        insert into sys_sms_task
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="taskId != null and taskId != ''">task_id,</if>
+			<if test="taskName != null and taskName != ''">task_name,</if>
+			<if test="templateId != null and templateId != ''">template_id,</if>
+            <if test="templateParamsData != null and templateParamsData != ''">template_params_data,</if>
+            <if test="recipientPhone != null and recipientPhone != ''">recipient_phone,</if>
+			<if test="status != null and status != ''">status,</if>
+			<if test="delayedState != null and delayedState != ''">delayed_state,</if>
+			<if test="delayedTime != null">delayed_time,</if>
+			<if test="createdBy != null">created_by,</if>
+			<if test="createdAt != null">created_at,</if>
+			<if test="updatedBy != null">updated_by,</if>
+			<if test="updatedAt != null">updated_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="taskId != null and taskId != ''">#{taskId},</if>
+            <if test="taskName != null and taskName != ''">#{taskName},</if>
+            <if test="templateId != null and templateId != ''">#{templateId},</if>
+            <if test="templateParamsData != null and templateParamsData != ''">#{templateParamsData},</if>
+            <if test="recipientPhone != null and recipientPhone != ''">#{recipientPhone},</if>
+            <if test="status != null and status != ''">#{status},</if>
+            <if test="delayedState != null and delayedState != ''">#{delayedState},</if>
+            <if test="delayedTime != null">#{delayedTime},</if>
+            <if test="createdBy != null">#{createdBy},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+            <if test="updatedBy != null">#{updatedBy},</if>
+            <if test="updatedAt != null">#{updatedAt},</if>
+        </trim>
+    </insert>
+	 
+    <update id="updateById" parameterType="com.soar.system.domain.SysSmsTask">
+        update sys_sms_task
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="taskId != null and taskId != ''">task_id = #{taskId},</if>
+            <if test="taskName != null and taskName != ''">task_name = #{taskName},</if>
+            <if test="templateId != null and templateId != ''">template_id = #{templateId},</if>
+            <if test="templateParamsData != null and templateParamsData != ''">template_params_data = #{templateParamsData},</if>
+            <if test="recipientPhone != null and recipientPhone != ''">recipient_phone = #{recipientPhone},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="delayedState != null and delayedState != ''">delayed_state = #{delayedState},</if>
+            <if test="delayedTime != null">delayed_time = #{delayedTime},</if>
+            <if test="createdBy != null">created_by = #{createdBy},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="updatedBy != null">updated_by = #{updatedBy},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+	
+    <delete id="deleteById" parameterType="Long">
+        delete from sys_sms_task where id = #{id}
+    </delete>
+	
+    <delete id="deleteByIds" parameterType="java.util.List">
+        delete from sys_sms_task where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+        #{id}
+        </foreach>
+    </delete>
+    
+</mapper>

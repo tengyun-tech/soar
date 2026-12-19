@@ -1,0 +1,47 @@
+{
+  "name": "@soar/host-core",
+  "version": "1.0.0",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build:types": "vue-tsc -b tsconfig.json",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json --composite false"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./src/index.ts"
+    },
+    "./*": {
+      "types": "./dist/types/*.d.ts",
+      "default": "./src/*.ts"
+    }
+  },
+  "private": false,
+  "publishConfig": {
+    "access": "restricted",
+    "tag": "latest"
+  },
+  "dependencies": {
+    "@module-federation/enhanced": "^2.2.1",
+    "@element-plus/icons-vue": "^2.3.2",
+    "@soar/auth": "workspace:*",
+    "@soar/build": "workspace:*",
+    "@soar/component": "workspace:*",
+    "@soar/config": "workspace:*",
+    "@soar/core": "workspace:*",
+    "@soar/http": "workspace:*",
+    "@soar/shared": "workspace:*",
+    "element-plus": "^2.13.2",
+    "nprogress": "^0.2.0",
+    "path-to-regexp": "^8.3.0",
+    "pinia": "^2.3.1",
+    "vue": "^3.5.27",
+    "vue-router": "^4.6.4"
+  },
+  "devDependencies": {
+    "@types/nprogress": "^0.2.3",
+    "typescript": "^5.9.3",
+    "vue-tsc": "^3.2.4"
+  }
+}

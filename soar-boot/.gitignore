@@ -1,0 +1,7 @@
+logs
+.env
+.idea
+.DS_Store
+*/target
+excel
+target

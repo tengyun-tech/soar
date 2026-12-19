@@ -1,0 +1,4 @@
+interface:
+  display_name: "Soar初始化"
+  short_description: "使用本机 Soar CLI 创建并校验项目骨架"
+  default_prompt: "使用 $init-soar-project 初始化一个新的 Soar 项目。"

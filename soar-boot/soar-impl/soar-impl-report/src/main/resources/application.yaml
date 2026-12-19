@@ -1,0 +1,10 @@
+ureport:
+  disableHttpSessionReportCache: false
+  disableFileProvider: true
+  fileStoreDir: ./reportfiles
+  debug: true
+  provider:
+    mysql:
+      prefix: "mysql:"
+      disabled: false
+

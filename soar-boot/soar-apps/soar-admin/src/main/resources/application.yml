@@ -1,0 +1,206 @@
+spring:
+  config:
+    import: optional:file:./.env[.properties]
+  application:
+    # REQUIRED
+    name: soar-admin-app
+  profiles:
+    # REQUIRED
+    active: ${SOAR_APP_PROFILE:dev}
+  cloud:
+    nacos:
+      config:
+        # REQUIRED when using Nacos
+        enabled: ${SOAR_NACOS_CONFIG_ENABLED:false}
+        server-addr: 127.0.0.1:8848
+        file-extension: yaml
+        group: DEFAULT_GROUP
+        namespace: public
+      discovery:
+        # OPTIONAL
+        enabled: ${SOAR_NACOS_DISCOVERY_ENABLED:false}
+        server-addr: 127.0.0.1:8848
+      # REQUIRED when using Nacos auth
+      username: "${SOAR_NACOS_USERNAME:}"
+      password: "${SOAR_NACOS_PASSWORD:}"
+
+  datasource:
+    # REQUIRED
+    type: com.alibaba.druid.pool.DruidDataSource
+    druid:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: "${SOAR_DB_URL:}"
+      username: "${SOAR_DB_USERNAME:}"
+      password: "${SOAR_DB_PASSWORD:}"
+      # RARELY_CHANGED
+      initial-size: 1
+      min-idle: 1
+      max-active: 20
+      max-wait: 60000
+      time-between-eviction-runs-millis: 60000
+      min-evictable-idle-time-millis: 300000
+      validation-query: SELECT 1
+      test-while-idle: true
+      test-on-borrow: false
+      test-on-return: false
+
+  data:
+    redis:
+      # REQUIRED
+      host: 127.0.0.1
+      port: 6379
+      password: "${SOAR_REDIS_PASSWORD:}"
+      database: 0
+      timeout: 300000
+
+  cache:
+    redis:
+      refresh:
+        # RARELY_CHANGED
+        expire: 0
+        preload: 60
+
+  security:
+    # RARELY_CHANGED
+    frame-options: sameOrigin
+    csrf:
+      disabled: true
+    oauth2:
+      resourceserver:
+        jwt:
+          # OPTIONAL
+          enabled: false
+          issuers: http://127.0.0.1:9080/realms/soar
+          jwk-set-uri: http://127.0.0.1:9080/realms/soar/protocol/openid-connect/certs
+
+  jackson:
+    # RARELY_CHANGED
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+
+  mvc:
+    format:
+      # RARELY_CHANGED
+      date: yyyy-MM-dd HH:mm:ss
+    cors:
+      # OPTIONAL
+      mapping: /**
+      allowed-origins: ""
+      allowed-origin-patterns: "*"
+      allowed-methods: GET, POST, PUT, DELETE
+      allowed-headers: content-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With
+      allow-credentials: false
+      exposed-headers: Authorization
+      max-age: 3600
+
+server:
+  # REQUIRED
+  port: 8080
+  servlet:
+    # OPTIONAL
+    context-path: /
+
+management:
+  endpoints:
+    web:
+      # RARELY_CHANGED
+      exposure:
+        include: health,info
+
+soar:
+  app:
+    # RARELY_CHANGED
+    name: soar-admin-app
+    display-name: Soar Admin App
+    owner: framework-team
+    starters:
+      - soar-starter-web
+      - soar-starter-auth
+      - soar-starter-cache
+    modules:
+      - soar-module-system
+      - soar-module-job
+  observability:
+    # OPTIONAL
+    trace-id-header: X-Trace-Id
+    response-trace-id-header: X-Trace-Id
+    request-metric-name: soar.http.requests
+    frontend-telemetry-metric-name: soar.frontend.telemetry.events
+    filter-order: -2147483548
+    audit-buffer-size: 200
+    frontend-telemetry-buffer-size: 200
+  federation:
+    # OPTIONAL
+    remotes: []
+
+project:
+  # REQUIRED
+  mode: ${SOAR_APP_MODE:dev}
+  profile: /data/soar/files
+  address-enabled: true
+  external-url: https://api.example.com
+  # OPTIONAL
+  file-proxy-path: /profile
+  allowed-extensions: jpg,jpeg,png,gif,bmp,pdf,doc,docx,xls,xlsx,ppt,pptx,zip,rar,txt
+  project-info:
+    # REQUIRED
+    name: Soar Admin
+    short-name: Soar
+    version: "@project.version@"
+    copyright-year: 2024-2026
+    copyright-company: example.com
+    icp: ICP 12345678-1
+
+token:
+  # REQUIRED
+  token-expire-time: 60
+  remember-me-token-expire-time: 21600
+  refresh-token-expire-time: 30
+  max-idle-time: 30
+  secret-key: "${SOAR_TOKEN_SECRET:}"
+  # OPTIONAL
+  white-list: /system/area/tree,/common/**
+
+kaptcha:
+  # OPTIONAL
+  type: math
+  width: 130
+  height: 38
+  case-sensitivity: false
+  border:
+    enabled: false
+  cache:
+    type: redis
+    cache-time-out: 600000
+
+mybatis:
+  # RARELY_CHANGED
+  mapper-locations: classpath*:mapper/*Mapper.xml
+  config-location: classpath:sql/mybatis-config.xml
+  encrypt:
+    # OPTIONAL
+    enable: false
+    SM4:
+      access-key: "${SOAR_MYBATIS_ACCESS_KEY:}"
+      secret-key: "${SOAR_MYBATIS_SECRET_KEY:}"
+
+logging:
+  level:
+    root: info
+    com.soar: info
+    org.springframework: info
+
+springdoc:
+  # OPTIONAL
+  info:
+    title: Soar Admin API
+  default-flat-param-object: true
+
+keycloak:
+  # OPTIONAL. Only configure when using Keycloak integration.
+  server-url: http://localhost:9080
+  realm: master
+  target-realm: soar
+  admin-client-id: "${SOAR_KEYCLOAK_CLIENT_ID:}"
+  admin-client-secret: "${SOAR_KEYCLOAK_CLIENT_SECRET:}"
+  default-password: "${SOAR_KEYCLOAK_DEFAULT_PASSWORD:}"

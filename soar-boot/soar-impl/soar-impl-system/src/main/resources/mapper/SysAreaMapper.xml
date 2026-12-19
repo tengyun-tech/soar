@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soar.system.mapper.SysAreaMapper">
+    
+    <resultMap type="com.soar.system.domain.SysArea" id="SysAreaResult">
+        <id column="id" property="id"/>
+        <result column="code" property="code"/>
+        <result column="name" property="name"/>
+        <result column="level" property="level"/>
+        <result column="ancestors" property="ancestors"/>
+        <result column="ancestors_name" property="ancestorsName"/>
+        <result column="parent_id" property="parentId"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+         id, code, name, level, ancestors, ancestors_name, parent_id, created_at, updated_at	</sql>
+    <sql id="Base_Column_List_Combine">
+         t1.id, t1.code, t1.name, t1.level, t1.ancestors, t1.ancestors_name, t1.parent_id, t1.created_at, t1.updated_at    </sql>
+    <select id="selectById" resultMap="SysAreaResult">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_area
+        where id = #{id}
+    </select>
+    
+    <select id="selectList" resultMap="SysAreaResult">
+        select
+        <include refid="Base_Column_List_Combine"/>
+        from sys_area t1
+        <where>
+            <if test="code != null"> and t1.code = #{code}</if>
+            <if test="name != null and name != ''"> and t1.name like '%${name}%'</if>
+            <if test="level != null"> and t1.level = #{level}</if>
+            <if test="ancestors != null and ancestors != ''"> and t1.ancestors = #{ancestors}</if>
+            <if test="ancestorsName != null and ancestorsName != ''"> and t1.ancestors_name like '%${ancestorsName}%'</if>
+            <if test="parentId != null"> and t1.parent_id = #{parentId}</if>
+        </where>
+    </select>
+
+    <select id="selectCodeByAncestorsName" resultType="string">
+        select sa.code
+        from sys_area sa
+        where sa.ancestors_name = #{ancestorsName}
+        limit 1
+    </select>
+
+    <insert id="insert" parameterType="com.soar.system.domain.SysArea">
+        insert into sys_area
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null">id,</if>
+			<if test="code != null">code,</if>
+			<if test="name != null and name != ''">name,</if>
+			<if test="level != null">level,</if>
+			<if test="ancestors != null and ancestors != ''">ancestors,</if>
+			<if test="ancestorsName != null and ancestorsName != ''">ancestors_name,</if>
+			<if test="parentId != null">parent_id,</if>
+			<if test="createdAt != null">created_at,</if>
+			<if test="updatedAt != null">updated_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="code != null">#{code},</if>
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="level != null">#{level},</if>
+            <if test="ancestors != null and ancestors != ''">#{ancestors},</if>
+            <if test="ancestorsName != null and ancestorsName != ''">#{ancestorsName},</if>
+            <if test="parentId != null">#{parentId},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+            <if test="updatedAt != null">#{updatedAt},</if>
+        </trim>
+    </insert>
+	 
+    <update id="updateById" parameterType="com.soar.system.domain.SysArea">
+        update sys_area
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="code != null">code = #{code},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="level != null">level = #{level},</if>
+            <if test="ancestors != null">ancestors = #{ancestors},</if>
+            <if test="ancestorsName != null">ancestors_name = #{ancestorsName},</if>
+            <if test="parentId != null">parent_id = #{parentId},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+	
+    <delete id="deleteById">
+        delete from sys_area where id = #{id}
+    </delete>
+	
+    <delete id="deleteByIds" parameterType="java.util.List">
+        delete from sys_area where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+        #{id}
+        </foreach>
+    </delete>
+    
+</mapper>

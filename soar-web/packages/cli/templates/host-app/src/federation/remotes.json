@@ -1,0 +1,7 @@
+[
+  {
+    "name": "system",
+    "port": 3001,
+    "entry": "entry.js"
+  }
+]

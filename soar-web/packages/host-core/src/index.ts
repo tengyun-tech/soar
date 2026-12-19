@@ -1,0 +1,12 @@
+export * from "./federation/index";
+export * from "./router/index";
+export * from "./router/permission";
+export * from "./runtime/env";
+export * from "./runtime/request";
+export { default as HostAppMain } from "./components/AppMain.vue";
+export { default as HostAside } from "./components/Aside.vue";
+export { default as HostAsideMenuItem } from "./components/AsideMenuItem.vue";
+export { default as HostIframeView } from "./components/IframeView.vue";
+export { default as HostLogo } from "./components/Logo.vue";
+export { default as HostLayoutShell } from "./layouts/LayoutShell.vue";
+export { default as HostSingleLayout } from "./layouts/Single.vue";

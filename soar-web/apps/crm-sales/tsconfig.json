@@ -1,0 +1,7 @@
+{
+  "extends": "../../packages/tsconfig/vue-library.json",
+  "compilerOptions": {
+    "baseUrl": "."
+  },
+  "include": ["src/**/*.ts", "src/**/*.vue"]
+}

@@ -1,0 +1,7 @@
+<script setup lang="ts">
+import { SystemPost } from "@soar/system-runtime";
+</script>
+
+<template>
+  <SystemPost />
+</template>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soar.system.mapper.SysOrgMapper">
+    
+    <resultMap type="com.soar.system.domain.SysOrg" id="SysOrgResult">
+        <id column="id" property="id"/>
+        <result column="org_code" property="orgCode"/>
+        <result column="org_name" property="orgName"/>
+        <result column="parent_id" property="parentId"/>
+        <result column="level" property="level"/>
+        <result column="status" property="status"/>
+        <result column="created_by" property="createdBy"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_by" property="updatedBy"/>
+        <result column="updated_at" property="updatedAt"/>
+        <result column="parent_name" property="parentName"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+         id, org_code, org_name, parent_id, level, status, created_by, created_at, updated_by, updated_at	</sql>
+    <sql id="Base_Column_List_Combine">
+         t1.id, t1.org_code, t1.org_name, t1.parent_id, t1.level, t1.status, t1.created_by, t1.created_at, t1.updated_by, t1.updated_at    </sql>
+    <select id="selectById" resultMap="SysOrgResult">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_org
+        where id = #{id}
+    </select>
+    
+    <select id="selectList" resultMap="SysOrgResult">
+        select
+        <include refid="Base_Column_List_Combine"/>, t2.org_name as parent_name
+        from sys_org t1 left join sys_org t2 on t1.parent_id = t2.id
+        <where>
+            <if test="orgCode != null and orgCode != ''"> and t1.org_code = #{orgCode}</if>
+            <if test="orgName != null and orgName != ''"> and t1.org_name like concat('%',#{orgName},'%')</if>
+            <if test="parentId != null"> and t1.parent_id = #{parentId}</if>
+            <if test="level != null"> and t1.level = #{level}</if>
+            <if test="status != null"> and t1.status = #{status}</if>
+        </where>
+    </select>
+    
+    <insert id="insert" parameterType="com.soar.system.domain.SysOrg">
+        insert into sys_org
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null">id,</if>
+			<if test="orgCode != null and orgCode != ''">org_code,</if>
+			<if test="orgName != null and orgName != ''">org_name,</if>
+			<if test="parentId != null">parent_id,</if>
+			<if test="level != null">level,</if>
+			<if test="status != null">status,</if>
+			<if test="createdBy != null">created_by,</if>
+			<if test="createdAt != null">created_at,</if>
+			<if test="updatedBy != null">updated_by,</if>
+			<if test="updatedAt != null">updated_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="orgCode != null and orgCode != ''">#{orgCode},</if>
+            <if test="orgName != null and orgName != ''">#{orgName},</if>
+            <if test="parentId != null">#{parentId},</if>
+            <if test="level != null">#{level},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createdBy != null">#{createdBy},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+            <if test="updatedBy != null">#{updatedBy},</if>
+            <if test="updatedAt != null">#{updatedAt},</if>
+        </trim>
+    </insert>
+	 
+    <update id="updateById" parameterType="com.soar.system.domain.SysOrg">
+        update sys_org
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="orgCode != null">org_code = #{orgCode},</if>
+            <if test="orgName != null">org_name = #{orgName},</if>
+            <if test="parentId != null">parent_id = #{parentId},</if>
+            <if test="level != null">level = #{level},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createdBy != null">created_by = #{createdBy},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="updatedBy != null">updated_by = #{updatedBy},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+	
+    <delete id="deleteById">
+        delete from sys_org where id = #{id}
+    </delete>
+	
+    <delete id="deleteByIds" parameterType="java.util.List">
+        delete from sys_org where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+        #{id}
+        </foreach>
+    </delete>
+    
+</mapper>

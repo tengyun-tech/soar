@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: soar-example-app
+  profiles:
+    active: ${SOAR_APP_PROFILE:dev}
+  cloud:
+    nacos:
+      config:
+        enabled: ${SOAR_NACOS_CONFIG_ENABLED:false}
+      discovery:
+        enabled: ${SOAR_NACOS_DISCOVERY_ENABLED:false}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+soar:
+  app:
+    name: soar-example-app
+    display-name: Soar Example App
+    owner: framework-team
+    starters:
+      - soar-starter-web
+      - soar-starter-auth
+    modules:
+      - soar-module-system
+
+project:
+  mode: ${SOAR_APP_MODE:dev}

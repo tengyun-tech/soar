@@ -1,0 +1,41 @@
+{
+  "name": "@soar/http",
+  "version": "1.0.0",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build:types": "tsc -b tsconfig.json",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json --composite false"
+  },
+  "typesVersions": {
+    "*": {
+      "*": [
+        "src/*"
+      ]
+    }
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./src/index.ts"
+    },
+    "./*": {
+      "types": "./dist/types/*.d.ts",
+      "default": "./src/*.ts"
+    }
+  },
+  "private": false,
+  "publishConfig": {
+    "access": "restricted",
+    "tag": "latest"
+  },
+  "dependencies": {
+    "axios": "^1.13.4",
+    "qs": "^6.14.1",
+    "vue": "^3.5.27"
+  },
+  "devDependencies": {
+    "@types/qs": "^6.14.0",
+    "vite": "7.1.7"
+  }
+}

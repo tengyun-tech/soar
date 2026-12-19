@@ -1,0 +1,65 @@
+{
+  "name": "@soar/core",
+  "version": "1.0.0",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build:types": "rm -rf dist && vue-tsc -b tsconfig.json",
+    "typecheck": "vue-tsc --noEmit --emitDeclarationOnly -p tsconfig.json --composite false"
+  },
+  "typesVersions": {
+    "*": {
+      "*": [
+        "src/*"
+      ]
+    }
+  },
+  "exports": {
+    "./api/dept": {
+      "types": "./src/api/dept.ts",
+      "default": "./src/api/dept.ts"
+    },
+    "./api/org": {
+      "types": "./src/api/org.ts",
+      "default": "./src/api/org.ts"
+    },
+    "./api/user": {
+      "types": "./src/api/user.ts",
+      "default": "./src/api/user.ts"
+    },
+    "./*": {
+      "types": "./dist/types/*.d.ts",
+      "default": "./src/*.ts"
+    },
+    "./stores": {
+      "types": "./dist/types/stores/index.d.ts",
+      "default": "./src/stores/index.ts"
+    },
+    "./directive": {
+      "types": "./dist/types/directive/index.d.ts",
+      "default": "./src/directive/index.ts"
+    }
+  },
+  "private": false,
+  "publishConfig": {
+    "access": "restricted",
+    "tag": "latest"
+  },
+  "dependencies": {
+    "@soar/auth": "workspace:*",
+    "@soar/config": "workspace:*",
+    "@soar/http": "workspace:*",
+    "@soar/shared": "workspace:*",
+    "element-plus": "^2.13.2",
+    "mitt": "^3.0.1",
+    "nprogress": "^0.2.0",
+    "path-to-regexp": "^8.3.0",
+    "pinia": "^2.3.1",
+    "vue": "^3.5.27",
+    "vue-i18n": "^11.2.8"
+  },
+  "devDependencies": {
+    "@types/nprogress": "^0.2.3",
+    "vite": "7.1.7"
+  }
+}

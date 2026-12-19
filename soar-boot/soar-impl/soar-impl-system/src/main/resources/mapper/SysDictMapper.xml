@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soar.system.mapper.SysDictMapper">
+    
+    <resultMap type="com.soar.system.domain.SysDict" id="SysDictResult">
+        <id column="id" property="id"/>
+        <result column="dict_code" property="dictCode"/>
+        <result column="dict_name" property="dictName"/>
+        <result column="status" property="status"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="created_by" property="createdBy"/>
+        <result column="updated_at" property="updatedAt"/>
+        <result column="updated_by" property="updatedBy"/>
+        <result column="remark" property="remark"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+         id, dict_code, dict_name, status, created_at, created_by, updated_at, updated_by, remark	</sql>
+    <sql id="Base_Column_List_Combine">
+         t1.id, t1.dict_code, t1.dict_name, t1.status, t1.created_at, t1.created_by, t1.updated_at, t1.updated_by, t1.remark    </sql>
+    <select id="selectById" resultMap="SysDictResult">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_dict
+        where id = #{id}
+    </select>
+    
+    <select id="selectList" resultMap="SysDictResult">
+        select
+        <include refid="Base_Column_List_Combine"/>
+        from sys_dict t1
+        <where>
+            <if test="dictCode != null and dictCode != ''"> and t1.dict_code = #{dictCode}</if>
+            <if test="dictName != null and dictName != ''"> and t1.dict_name like concat('%',#{dictName},'%')</if>
+            <if test="status != null"> and t1.status = #{status}</if>
+        </where>
+    </select>
+    <select id="selectByCode" resultMap="SysDictResult">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_dict
+        where dict_code = #{dictCode}
+    </select>
+
+    <insert id="insert" parameterType="com.soar.system.domain.SysDict">
+        insert into sys_dict
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null">id,</if>
+			<if test="dictCode != null and dictCode != ''">dict_code,</if>
+			<if test="dictName != null and dictName != ''">dict_name,</if>
+			<if test="status != null">status,</if>
+			<if test="createdAt != null">created_at,</if>
+			<if test="createdBy != null">created_by,</if>
+			<if test="updatedAt != null">updated_at,</if>
+			<if test="updatedBy != null">updated_by,</if>
+			<if test="remark != null and remark != ''">remark,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="dictCode != null and dictCode != ''">#{dictCode},</if>
+            <if test="dictName != null and dictName != ''">#{dictName},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+            <if test="createdBy != null">#{createdBy},</if>
+            <if test="updatedAt != null">#{updatedAt},</if>
+            <if test="updatedBy != null">#{updatedBy},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+        </trim>
+    </insert>
+	 
+    <update id="updateById" parameterType="com.soar.system.domain.SysDict">
+        update sys_dict
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="dictCode != null">dict_code = #{dictCode},</if>
+            <if test="dictName != null">dict_name = #{dictName},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="createdBy != null">created_by = #{createdBy},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+            <if test="updatedBy != null">updated_by = #{updatedBy},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where id = #{id}
+    </update>
+	
+    <delete id="deleteById">
+        delete from sys_dict where id = #{id}
+    </delete>
+	
+    <delete id="deleteByIds" parameterType="java.util.List">
+        delete from sys_dict where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+        #{id}
+        </foreach>
+    </delete>
+    
+</mapper>

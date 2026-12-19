@@ -1,0 +1,16 @@
+spring:
+    data:
+        redis:
+            host: 127.0.0.1
+            # Redis服务器连接密码（默认为空）
+            password: 951357
+            # Redis服务器连接端口
+            port: 6379
+            # 连接超时时间（毫秒）
+            timeout: 300000
+            database: 0
+    cache:
+        redis:
+            refresh:
+                expire: 0
+                preload: 60

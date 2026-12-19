@@ -1,0 +1,42 @@
+{
+  "name": "@soar/system-runtime",
+  "version": "1.0.0",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build:types": "vue-tsc -b tsconfig.json",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json --composite false"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./src/index.ts"
+    },
+    "./*": {
+      "types": "./dist/types/*.d.ts",
+      "default": "./src/*.ts"
+    }
+  },
+  "private": false,
+  "publishConfig": {
+    "access": "restricted",
+    "tag": "latest"
+  },
+  "dependencies": {
+    "@soar/component": "workspace:*",
+    "@soar/config": "workspace:*",
+    "@soar/core": "workspace:*",
+    "@soar/shared": "workspace:*",
+    "@soar/system-api": "workspace:*",
+    "@element-plus/icons-vue": "^2.3.2",
+    "element-plus": "^2.13.2",
+    "pinia": "^2.3.1",
+    "vue": "^3.5.27",
+    "vue-json-pretty": "^2.6.0",
+    "vue-router": "^4.6.4"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vue-tsc": "^3.2.4"
+  }
+}

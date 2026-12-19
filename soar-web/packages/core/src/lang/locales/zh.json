@@ -1,0 +1,15 @@
+{
+  "messages": {
+    "login": {
+      "username": "账号/邮箱",
+      "username_empty": "账号不能为空",
+      "password": "密码",
+      "password_empty": "密码不能为空",
+      "error": "登录失败",
+      "login": "登录",
+      "logging_in": "登录中...",
+      "remember_me": "记住我",
+      "forgot_password": "忘记密码？"
+    }
+  }
+}

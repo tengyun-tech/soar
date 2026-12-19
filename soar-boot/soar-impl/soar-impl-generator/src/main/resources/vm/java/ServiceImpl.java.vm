@@ -1,0 +1,142 @@
+package ${packageName}.${moduleName}.service.impl;
+
+import com.soar.auth.utils.SecurityUtil;
+import org.springframework.stereotype.Service;
+import com.soar.util.StringUtils;
+import ${packageName}.${moduleName}.mapper.${ClassName}Mapper;
+import ${packageName}.${moduleName}.domain.${ClassName};
+import ${packageName}.${moduleName}.service.I${ClassName}Service;
+
+import java.util.Date;
+#set ($hasList = false)
+#foreach ($import in $importList)
+import ${import};
+#if ($import == "java.util.List")
+	#set ($hasList = true)
+#end
+#end
+#if ($hasList==false)
+import java.util.List;
+#end
+import lombok.extern.slf4j.Slf4j;
+
+/**
+ * ${functionName} 服务层实现
+ * 
+ * @author ${author}
+ * @date ${filetime}
+ */
+@Service
+@Slf4j
+public class ${ClassName}ServiceImpl implements I${ClassName}Service{
+
+	private final ${ClassName}Mapper ${className}Mapper;
+
+	public ${ClassName}ServiceImpl(${ClassName}Mapper ${className}Mapper) {
+		this.${className}Mapper = ${className}Mapper;
+	}
+
+	/**
+     * 查询${functionName}信息
+     *
+	 * @param ${pkColumn.javaField} ${functionName}ID
+	 * @return ${functionName}信息
+     */
+	@Override
+	public ${ClassName} selectById(${pkColumn.javaType} ${pkColumn.javaField}){
+	    return ${className}Mapper.selectById(${pkColumn.javaField});
+	}
+	
+	/**
+	 * 查询${functionName}列表
+	 *
+#foreach($column in $queryColumns)
+#if($column.htmlType=="datetime" && $column.queryType == "BETWEEN")
+	 * @param ${column.javaField}Start ${column.columnComment}开始
+	 * @param ${column.javaField}End ${column.columnComment}结束
+#else
+	 * @param $column.javaField $column.columnComment
+#end
+#end
+	 * @return ${functionName}集合
+     */
+	@Override
+	public List<${ClassName}> selectList(#foreach($column in $queryColumns)#if($velocityCount>1),#end#if($column.htmlType=="datetime" && $column.queryType == "BETWEEN")$column.javaType ${column.javaField}Start,$column.javaType ${column.javaField}End#else$column.javaType $column.javaField#end#end){
+		return ${className}Mapper.selectList(#foreach($column in $queryColumns)#if($velocityCount>1),#end#if($column.htmlType=="datetime" && $column.queryType == "BETWEEN")${column.javaField}Start,${column.javaField}End#else$column.javaField#end#end);
+	}
+	
+    /**
+     * 新增${functionName}
+     * 
+     * @param ${className} ${functionName}信息
+     * @return 结果
+     */
+	@Override
+	public boolean insert(${ClassName} ${className}){
+		if (${className}.getCreatedAt() == null) ${className}.setCreatedAt(new Date());
+		try {
+			if (${className}.getCreatedBy() != null) ${className}.setCreatedBy(SecurityUtil.getUserId());
+		}catch (Exception e){
+			log.error("未登录");
+		}
+		${className}.setUpdatedAt(${className}.getCreatedAt());
+		${className}.setUpdatedBy(${className}.getCreatedBy());
+	    return ${className}Mapper.insert(${className}) > 0;
+	}
+	
+	/**
+     * 修改${functionName}
+     * 
+     * @param ${className} ${functionName}信息
+     * @return 结果
+     */
+	@Override
+	public boolean update(${ClassName} ${className}){
+		${className}.setUpdatedAt(new Date());
+		try{
+			if(${className}.getUpdatedBy() != null) {
+				${className}.setUpdatedBy(SecurityUtil.getUserId());
+			}
+		}catch (Exception e){
+			log.error("未登录");
+		}
+	    return ${className}Mapper.updateById(${className}) > 0;
+	}
+	
+	/**
+     * 保存${functionName}
+     * 
+     * @param ${className} ${functionName}信息
+     * @return 结果
+     */
+	@Override
+	public boolean save(${ClassName} ${className}){
+		if (StringUtils.isNotNull(${className}.get${pkColumn.capJavaField}())){
+		    return update(${className});
+		}
+		return insert(${className});
+	}
+	
+	/**
+     * 删除${functionName}信息
+     * 
+     * @param ${pkColumn.javaField} ${functionName}ID
+     * @return 结果
+     */
+	@Override
+	public boolean deleteById(${pkColumn.javaType} ${pkColumn.javaField}){
+	    return ${className}Mapper.deleteById(${pkColumn.javaField}) > 0;
+	}
+	
+	/**
+     * 批量删除${functionName}对象
+     * 
+     * @param ${pkColumn.javaField}s 需要删除的数据ID
+     * @return 结果
+     */
+	@Override
+	public boolean deleteByIds(${pkColumn.javaType}[] ${pkColumn.javaField}s){
+		return ${className}Mapper.deleteByIds(${pkColumn.javaField}s) > 0;
+	}
+	
+}

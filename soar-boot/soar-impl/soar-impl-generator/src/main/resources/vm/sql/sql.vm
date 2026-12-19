@@ -1,0 +1,55 @@
+-- PostgreSQL 菜单 SQL
+-- 注意：当前库的 sys_menu 没有 uid 列，且主键为 bigint。
+-- 这里使用 md5+时间随机值生成正数 bigint 作为菜单 ID。
+WITH parent_menu AS (
+    INSERT INTO sys_menu (
+        id, menu_name, parent_id, order_num, url, menu_type, visible, perms, component, redirect, icon, created_by, created_at, updated_by, updated_at, remark
+    )
+    VALUES (
+        ('x' || substr(md5(random()::text || clock_timestamp()::text), 1, 15))::bit(60)::bigint,
+        '${functionName}',
+        ${parentMenuId},
+        1,
+        '${businessname}',
+        'C',
+        '1',
+        '${permissionPrefix}:list',
+        '${moduleName}/${BusinessName}',
+        NULL,
+        '',
+        1,
+        CURRENT_TIMESTAMP,
+        1,
+        NULL,
+        '${functionName}菜单'
+    )
+    RETURNING id
+)
+INSERT INTO sys_menu (
+    id, menu_name, parent_id, order_num, url, menu_type, visible, perms, component, redirect, icon, created_by, created_at, updated_by, updated_at, remark
+)
+SELECT
+    ('x' || substr(md5(random()::text || clock_timestamp()::text || v.menu_name), 1, 15))::bit(60)::bigint,
+    v.menu_name,
+    p.id,
+    v.order_num,
+    '#',
+    'F',
+    '',
+    v.perms,
+    NULL,
+    NULL,
+    '',
+    1,
+    CURRENT_TIMESTAMP,
+    1,
+    NULL,
+    v.remark
+FROM parent_menu p
+CROSS JOIN (
+    VALUES
+        ('${functionName}查询', 1, '${permissionPrefix}:list', '${functionName}查询'),
+        ('${functionName}新增', 2, '${permissionPrefix}:add', '${functionName}新增'),
+        ('${functionName}修改', 3, '${permissionPrefix}:edit', '${functionName}修改'),
+        ('${functionName}删除', 4, '${permissionPrefix}:remove', '${functionName}删除')
+) AS v(menu_name, order_num, perms, remark);

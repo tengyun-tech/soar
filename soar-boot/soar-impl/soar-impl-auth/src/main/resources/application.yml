@@ -1,0 +1,15 @@
+token:
+    token-expire-time: 60
+    remember-me-token-expire-time: 21600
+    refresh-token-expire-time: 30
+    max-idle-time: 30
+    secret-key:
+    white-list:
+spring:
+    security:
+        oauth2:
+            resourceserver:
+                jwt:
+                    enabled: false
+                    issuers:
+                    jwk-set-uri:

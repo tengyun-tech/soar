@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soar.system.mapper.SysNoticeReadMapper">
+    
+    <resultMap type="com.soar.system.domain.SysNoticeRead" id="SysNoticeReadResult">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="notice" property="notice"/>
+        <result column="read_seconds" property="readSeconds"/>
+        <result column="created_at" property="createdAt"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+         id, user_id, notice, read_seconds, created_at	</sql>
+    <select id="selectById" parameterType="Long" resultMap="SysNoticeReadResult">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_notice_read
+        where id = #{id}
+    </select>
+    
+    <select id="selectList" resultMap="SysNoticeReadResult">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_notice_read
+        <where>
+            <if test="userId != null"> and user_id = #{userId}</if>
+            <if test="notice != null"> and notice = #{notice}</if>
+        </where>
+    </select>
+    
+    <insert id="insert" parameterType="com.soar.system.domain.SysNoticeRead">
+        insert into sys_notice_read
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null">id,</if>
+			<if test="userId != null">user_id,</if>
+			<if test="notice != null">notice,</if>
+			<if test="readSeconds != null">read_seconds,</if>
+			<if test="createdAt != null">created_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="notice != null">#{notice},</if>
+            <if test="readSeconds != null">#{readSeconds},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+        </trim>
+    </insert>
+	 
+    <update id="updateById" parameterType="com.soar.system.domain.SysNoticeRead">
+        update sys_notice_read
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="notice != null">notice = #{notice},</if>
+            <if test="readSeconds != null">read_seconds = #{readSeconds},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+	
+    <delete id="deleteById" parameterType="Long">
+        delete from sys_notice_read where id = #{id}
+    </delete>
+	
+    <delete id="deleteByIds" parameterType="Long">
+        delete from sys_notice_read where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+        #{id}
+        </foreach>
+    </delete>
+    
+</mapper>

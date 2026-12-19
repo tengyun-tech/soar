@@ -1,0 +1,61 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "declaration": true,
+    // 產生 .d.ts
+    "declarationMap": true,
+    // 產生 .d.ts.map（方便 debug）
+    "emitDeclarationOnly": true,
+    // 只產生宣告檔，不產生 .js
+    "outDir": "./dist/types",
+    // 把 .d.ts 統一輸出到 dist/types
+    "rootDir": "./src",
+    "target": "ESNext",
+    "useDefineForClassFields": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "jsx": "preserve",
+    "sourceMap": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "lib": [
+      "ESNext",
+      "DOM"
+    ],
+    "skipLibCheck": true,
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ],
+      "@soar/auth": ["../auth/src/index.ts"],
+      "@soar/auth/*": ["../auth/src/*"],
+      "@soar/config": ["../config/src/index.ts"],
+      "@soar/config/*": ["../config/src/*"],
+      "@soar/http": ["../http/src/index.ts"],
+      "@soar/http/*": ["../http/src/*"],
+      "@soar/shared": ["../shared/src/index.ts"],
+      "@soar/shared/*": ["../shared/src/*"]
+    }
+  },
+  "references": [
+    {
+      "path": "../auth"
+    },
+    {
+      "path": "../config"
+    },
+    {
+      "path": "../shared"
+    }
+  ],
+  "include": [
+    "src/**/*.json",
+    "src/**/*.ts",
+    "src/**/*.d.ts",
+    "src/**/*.tsx",
+    "src/**/*.vue",
+    "../shared/src/types/index.d.ts"
+  ]
+}

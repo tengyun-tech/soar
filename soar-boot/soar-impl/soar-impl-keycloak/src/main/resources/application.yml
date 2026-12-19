@@ -1,0 +1,7 @@
+keycloak:
+    server-url: http://localhost:9080               # Keycloak 基础 URL（以 / 结尾）
+    realm: master                                   # 管理员所在 realm，通常 master
+    target-realm: cimp                              # 要管理的目标 realm
+    admin-client-id: admin-cli
+    admin-client-secret: change-me-keycloak-secret               # 从 Keycloak 获取
+    default-password: 123456

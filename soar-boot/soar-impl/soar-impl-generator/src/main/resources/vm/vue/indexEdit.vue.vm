@@ -1,0 +1,215 @@
+<template>
+    <el-dialog :title="dialog.title" v-model="dialog.dialogFormVisible"
+        @close="onClose"
+        align-center
+        destroy-on-close
+        width="800px">
+        <template #header>
+            <div class='el-dialog-header'>
+                <el-icon><Edit /></el-icon>{{dialog.title}}
+            </div>
+        </template>
+        <div class="el-dialog-container">
+            <el-form :model="${businessName}Model" ref="${businessName}Form" label-width="100px" :rules="${businessName}FormRules">
+#set($hasSelect=false)
+#foreach($column in $columns)
+#set($field=$column.javaField)
+#set($parentheseIndex=$column.columnComment.indexOf("（"))
+#if($parentheseIndex != -1)
+#set($comment=$column.columnComment.substring(0, $parentheseIndex))
+#else
+#set($comment=$column.columnComment)
+#end
+#set($dictType=$column.dictType)
+#if(${column.insert}&&${field}!=${pkColumn.javaField}&&${field}!='createdBy'&&${field}!='createByName'&&${field}!='createdAt'&&${field}!='updatedBy'&&${field}!='updateByName'&&${field}!='updatedAt'&&${field}!='remark')
+#if($column.htmlType == "input")
+                <el-form-item label="${comment}" prop="${field}">
+                    <el-input v-model="${businessName}Model.${field}" placeholder="请输入${comment}"/>
+                </el-form-item>
+#elseif($column.htmlType == "imageUpload")
+                <el-form-item label="${comment}" prop="${field}">
+                    <UploadAvatar v-model="${businessName}Model.${field}"/>
+                </el-form-item>
+#elseif($column.htmlType == "fileUpload")
+                <el-form-item label="${comment}" prop="${field}">
+                    <el-upload
+                        action="#"
+                        list-type="picture-card"
+                        v-model="${businessName}Model.${field}"
+                        :auto-upload="false"
+                        limit="1">
+                        <el-icon>
+                            <Plus />
+                        </el-icon>
+                    </el-upload>
+                </el-form-item>
+#elseif($column.htmlType == "editor")
+                <el-form-item label="${comment}" prop="${field}">
+                    <editor ref="myEditor" v-model="${businessName}Model.${field}" style="width:100%;height:60vh" />
+                </el-form-item>
+#elseif($column.htmlType == "select")
+#set($hasSelect=true)
+                <el-form-item label="${comment}" prop="${field}">
+                    <el-select v-model="${businessName}Model.${field}" placeholder="请选择${comment}">
+                        <el-option
+                            v-for="option in optionData"
+                            :key="option.value"
+                            :label="option.label"
+                            :value="option.value"></el-option>
+                    </el-select>
+                </el-form-item>
+#elseif($column.htmlType == "checkbox")
+#set($hasSelect=true)
+                <el-form-item label="${comment}">
+                    <el-checkbox-group v-model="${businessName}Model.${field}">
+                        <el-checkbox
+                            v-for="option in optionData"
+                            :key="option.value"
+                            :value="option.value">
+                            {{option.label}}
+                        </el-checkbox>
+                    </el-checkbox-group>
+                </el-form-item>
+#elseif($column.htmlType == "radio")
+#set($hasSelect=true)
+                <el-form-item label="${comment}">
+                    <el-radio-group v-model="${businessName}Model.${field}">
+                        <el-radio
+                            v-for="option in optionData"
+                            :key="option.value"
+                            :value="option.value">{{option.label}}</el-radio>
+                    </el-radio-group>
+                </el-form-item>
+#elseif($column.htmlType == "datetime")
+                <el-form-item label="${comment}" prop="${field}">
+                    <el-date-picker clearable
+                        v-model="${businessName}Model.${field}"
+                        type="date"
+                        value-format="YYYY-MM-DD"
+                        placeholder="选择${comment}">
+                    </el-date-picker>
+                </el-form-item>
+#elseif($column.htmlType == "textarea")
+                <el-form-item label="${comment}" prop="${field}">
+                    <el-input v-model="${businessName}Model.${field}" type="textarea" placeholder="请输入内容" />
+                </el-form-item>
+#end
+#end
+#end
+            </el-form>
+        </div>
+        <template #footer>
+            <div class="dialog-footer">
+                <el-button type="primary" @click="submitForm">确 定</el-button>
+                <el-button @click="dialog.dialogFormVisible=false">取 消</el-button>
+            </div>
+        </template>
+    </el-dialog>
+</template>
+<script setup lang="ts">
+import {nextTick, reactive, ref} from "vue";
+import toast from "@soar/shared/utils/toast";
+import {add${BusinessName}, update${BusinessName}} from "@/api/${moduleName}/${businessName}";
+import { Edit } from '@element-plus/icons-vue';
+
+const emit = defineEmits(['refresh']);
+
+const dialog = reactive<{
+    dialogFormVisible: boolean,
+    title: string,
+    isEdit: boolean
+}
+>({
+    dialogFormVisible: false,
+    title: "对话框",
+    isEdit: false
+});
+const ${businessName}Form = ref(null);
+const ${businessName}Model = reactive({
+#foreach($column in $columns)
+#if(${column.javaField}!=${pkColumn.javaField}&&${column.javaField}!='createdBy'&&${column.javaField}!='createdAt'&&${column.javaField}!='updatedBy'&&${column.javaField}!='updatedAt'&&${column.javaField}!='remark')
+    ${column.javaField}: #if($column.htmlType == "checkbox")[]#else""#end,
+#end
+#end
+});
+const ${businessName}FormRules: any = {
+#foreach($column in $columns)
+#if(${column.required}&&${column.javaField}!=${pkColumn.javaField}&&${column.javaField}!='createdBy'&&${column.javaField}!='createdAt'&&${column.javaField}!='updatedBy'&&${column.javaField}!='updatedAt'&&${column.javaField}!='remark')
+    ${column.javaField}: [{required: true, message: "${column.columnComment}不能为空", trigger: #if($column.htmlType == "select")"change"#else"blur"#end}#if($velocityCount != $columns.size()),#end],
+#end
+#end
+};
+#if($hasSelect==true)
+//下拉框选择内容，不用可删除
+const optionData:{value:string,label:string}[] = [];
+#end
+function show(title:string, isEdit:boolean, data?:any){
+    dialog.title = title;
+    dialog.isEdit = isEdit;
+    if(data){
+        Object.assign(${businessName}Model, data);
+    }
+#foreach ($column in $columns)
+#if($column.htmlType == "checkbox")
+    ${businessName}Model.$column.javaField = ${businessName}Model.${column.javaField}.split(",");
+#end
+#end
+    dialog.dialogFormVisible = true;
+}
+
+function submitForm(): void {
+    (${businessName}Form.value as any).validate((valid: boolean) => {
+        if (valid) {
+#foreach ($column in $columns)
+#if($column.htmlType == "checkbox")
+            ${businessName}Model.${column.javaField} = ${businessName}Model.${column.javaField}.join(",");
+#end
+#end
+            if (dialog.isEdit) {
+                //编辑
+                update${BusinessName}(${businessName}Model).then((response: any) => {
+                    emit('refresh', ${businessName}Model);
+                    reset();
+                    dialog.dialogFormVisible = false;
+                    toast.success(response.msg||"保存成功");
+                }).catch((e) => {
+                    console.log(e);
+                    if(!e.done) toast.error("保存数据失败");
+                });
+            } else {
+                //新增
+                add${BusinessName}(${businessName}Model).then((response: any) => {
+                    emit('refresh', ${businessName}Model);
+                    reset();
+                    dialog.dialogFormVisible = false;
+                    toast.success(response.msg||"新增成功");
+                }).catch((e) => {
+                    console.error(e);
+                    if(!e.done) toast.error("保存数据失败");
+                });
+            }
+        }
+    });
+}
+
+/*重置表单*/
+function reset(): void {
+    Object.assign(${businessName}Model, {
+#foreach($column in $columns)
+#if(${column.javaField}!=${pkColumn.javaField}&&${column.javaField}!='createdBy'&&${column.javaField}!='createdAt'&&${column.javaField}!='updatedBy'&&${column.javaField}!='updatedAt'&&${column.javaField}!='remark')
+        ${column.javaField}: #if($column.htmlType == "checkbox")[]#else""#end,
+#end#end
+    });
+}
+
+/*关闭对话框*/
+function onClose() {
+    nextTick(()=>{
+        reset();
+    });
+}
+
+defineExpose({show});
+</script>
+<style scoped lang='scss'>
+</style>

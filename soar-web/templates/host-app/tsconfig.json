@@ -1,0 +1,55 @@
+{
+  "compilerOptions": {
+    "composite": false,
+    "declaration": true,
+    "declarationMap": true,
+    "emitDeclarationOnly": true,
+    "outDir": "./dist/types",
+    "rootDir": "./src",
+    "target": "ESNext",
+    "useDefineForClassFields": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "jsx": "preserve",
+    "sourceMap": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "lib": ["ESNext", "DOM"],
+    "skipLibCheck": true,
+    "paths": {
+      "@/*": ["./src/*"],
+      "@soar/assets/*": ["../../packages/assets/src/*"],
+      "@soar/auth": ["../../packages/auth/dist/types/index.d.ts"],
+      "@soar/auth/*": ["../../packages/auth/dist/types/*"],
+      "@soar/component/*": ["../../packages/component/dist/types/*"],
+      "@soar/config": ["../../packages/config/dist/types/index.d.ts"],
+      "@soar/config/*": ["../../packages/config/dist/types/*"],
+      "@soar/core/*": ["../../packages/core/dist/types/*"],
+      "@soar/host-core": ["../../packages/host-core/dist/types/index.d.ts"],
+      "@soar/host-core/*": ["../../packages/host-core/dist/types/*"],
+      "@soar/http": ["../../packages/http/dist/types/index.d.ts"],
+      "@soar/http/*": ["../../packages/http/dist/types/*"],
+      "@soar/shared": ["../../packages/shared/dist/types/index.d.ts"],
+      "@soar/shared/*": ["../../packages/shared/dist/types/*"]
+    }
+  },
+  "references": [
+    { "path": "../../packages/shared" },
+    { "path": "../../packages/auth" },
+    { "path": "../../packages/http" },
+    { "path": "../../packages/config" },
+    { "path": "../../packages/core" },
+    { "path": "../../packages/host-core" },
+    { "path": "../../packages/component" },
+    { "path": "../../packages/assets" }
+  ],
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.d.ts",
+    "src/**/*.tsx",
+    "src/**/*.vue",
+    "../../packages/shared/src/types/index.d.ts"
+  ]
+}

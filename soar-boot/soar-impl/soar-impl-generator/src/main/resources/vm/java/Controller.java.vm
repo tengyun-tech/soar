@@ -1,0 +1,158 @@
+package ${packageName}.${moduleName}.controller;
+
+import com.soar.auth.controller.SecurityController;
+import com.soar.core.annotation.Log;
+import com.soar.common.enums.BusinessType;
+import com.soar.common.model.Result;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+import ${packageName}.${moduleName}.domain.${ClassName};
+import ${packageName}.${moduleName}.service.I${ClassName}Service;
+import com.soar.common.validate.groups.AddGroup;
+import com.soar.common.validate.groups.EditGroup;
+#set ($hasList = false)
+#foreach ($import in $importList)
+import ${import};
+#if ($import == "java.util.Date")
+	#set ($hasList = true)
+#end
+#end
+#if ($hasList==false)
+import java.util.Date;
+#end
+/**
+ * ${functionName} Controller
+ * 
+ * @author ${author}
+ * @date ${filetime}
+ */
+@RestController
+@RequestMapping("/${moduleName}/${businessname}")
+@Tag(name = "${functionName}")
+public class ${ClassName}Controller extends SecurityController{
+
+	private final I${ClassName}Service ${className}Service;
+
+	public ${ClassName}Controller(I${ClassName}Service ${className}Service) {
+		this.${className}Service = ${className}Service;
+	}
+
+	/**
+     * 查询${functionName}列表
+
+#foreach($column in $queryColumns)
+#if($column.htmlType=="datetime" && $column.queryType == "BETWEEN")
+	 * @param ${column.javaField}Start ${column.columnComment}开始
+	 * @param ${column.javaField}End ${column.columnComment}结束
+#else
+	 * @param $column.javaField $column.columnComment
+#end
+#end
+     * @return 操作结果
+     * @author ${author}
+     * @date ${filetime}
+     */
+	@PreAuthorize("hasAuthority('${permissionPrefix}:list')")
+	@GetMapping("/list")
+	@Operation(summary = "查询${functionName}列表"#if($queryColumns.size()>0), parameters = {
+#end
+#foreach($column in $queryColumns)
+	#if($column.htmlType=="datetime" && $column.queryType == "BETWEEN")
+		@Parameter(name = "${column.javaField}Start", description = "${column.columnComment}开始"),
+		@Parameter(name = "${column.javaField}End", description = "${column.columnComment}结束")#if($velocityCount<$queryColumns.size()),
+	#end
+	#else
+		@Parameter(name = "$column.javaField", description = "$column.columnComment")#if($velocityCount<$queryColumns.size()),
+#end#end#end#if($queryColumns.size()>0)})
+#end
+	public Result list(
+#foreach($column in $queryColumns)
+#if($column.htmlType=="datetime" && $column.queryType == "BETWEEN")
+			@RequestParam(value = "${column.javaField}Start", required = false) $column.javaType ${column.javaField}Start,
+			@RequestParam(value = "${column.javaField}End", required = false) $column.javaType ${column.javaField}End#if($velocityCount<$queryColumns.size()),
+#end
+#else
+			@RequestParam(value = "${column.javaField}", required = false) $column.javaType $column.javaField#if($velocityCount<$queryColumns.size()),
+#end
+#end
+#end){
+		startPage();
+		return toList(${className}Service.selectList(#foreach($column in $queryColumns)#if($velocityCount>1),#end#if($column.htmlType=="datetime" && $column.queryType == "BETWEEN")${column.javaField}Start,${column.javaField}End#else$column.javaField#end#end));
+	}
+
+	/**
+	* 获取${functionName}详情
+
+	* @param ${pkColumn.javaField} ${functionName}ID
+	* @return com.soar.common.model.Result
+	* @author apple
+	* @date 2023/5/27 18:36
+	*/
+	@PreAuthorize("hasAuthority('${permissionPrefix}:list')")
+	@GetMapping("/byid")
+	@Operation(summary = "获取${functionName}详情", parameters = {
+			@Parameter(name = "${pkColumn.javaField}", description = "${functionName}ID")
+	})
+	public Result byid(@RequestParam("${pkColumn.javaField}") ${pkColumn.javaType} ${pkColumn.javaField}){
+		return Result.success(${className}Service.selectById(${pkColumn.javaField}));
+	}
+
+	/**
+	 * 新增${functionName}
+
+	 * @param ${className} ${functionName}
+	 * @return 操作结果
+	 * @author ${author}
+	 * @date ${filetime}
+	 */
+	@Log(title = "${functionName}", businessType = BusinessType.INSERT)
+	@PreAuthorize("hasAuthority('${permissionPrefix}:add')")
+	@PostMapping("/add")
+	@Operation(summary = "新增${functionName}")
+	public Result addSave(@Validated(AddGroup.class) ${ClassName} ${className}) {
+		${className}.setCreatedBy(getUserId());
+		${className}.setCreatedAt(new Date());
+		return toAjax(${className}Service.insert(${className}), "新增${functionName}成功", "新增${functionName}失败");
+	}
+
+	/**
+	 * 保存编辑${functionName}
+
+	 * @param ${className} ${functionName}
+	 * @return 操作结果
+	 * @author ${author}
+	 * @date ${filetime}
+	 */
+	@Log(title = "${functionName}", businessType = BusinessType.UPDATE)
+	@PreAuthorize("hasAuthority('${permissionPrefix}:edit')")
+	@PutMapping("/edit")
+	@Operation(summary = "保存编辑${functionName}")
+	public Result editSave(@Validated(EditGroup.class) ${ClassName} ${className}) {
+		${className}.setUpdatedBy(getUserId());
+		${className}.setUpdatedAt(new Date());
+		return toAjax(${className}Service.update(${className}), "修改${functionName}成功！", "修改${functionName}失败");
+	}
+
+	/**
+	 * 删除${functionName}
+
+	 * @param ${pkColumn.javaField}s ${functionName}ID
+	 * @return 操作结果
+	 * @author ${author}
+	 * @date ${filetime}
+	 */
+	@Log(title = "${functionName}", businessType = BusinessType.DELETE)
+	@PreAuthorize("hasAuthority('${permissionPrefix}:remove')")
+	@DeleteMapping("/remove")
+	@Operation(summary = "删除${functionName}", parameters = {
+			@Parameter(name = "${pkColumn.javaField}s", description = "id列表，逗号分隔", required = true)
+	})
+	public Result remove(
+			@RequestParam("${pkColumn.javaField}s") ${pkColumn.javaType}[] ${pkColumn.javaField}s) {
+		return toAjax(${className}Service.deleteByIds(${pkColumn.javaField}s), "删除${functionName}成功", "删除${functionName}失败");
+	}
+}

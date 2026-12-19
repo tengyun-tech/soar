@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soar.system.mapper.SysSmsRecordsMapper">
+    
+    <resultMap type="com.soar.system.domain.SysSmsRecords" id="SysSmsRecordsResult">
+        <id column="id" property="id"/>
+        <result column="template_id" property="templateId"/>
+        <result column="task_id" property="taskId"/>
+        <result column="recipient_phone" property="recipientPhone"/>
+        <result column="content" property="content"/>
+        <result column="error_message" property="errorMessage"/>
+        <result column="status" property="status"/>
+        <result column="biz_id" property="bizId"/>
+        <result column="request_id" property="requestId"/>
+        <result column="created_by" property="createdBy"/>
+        <result column="created_by_name" property="createByName"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_by" property="updatedBy"/>
+        <result column="updated_by_name" property="updateByName"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, template_id, task_id, recipient_phone, content, error_message, status, biz_id, request_id, created_by, created_at, updated_by, updated_at</sql>
+    <sql id="Base_Column_List_Combine">
+        t1.id, t1.template_id, t1.task_id, t1.recipient_phone, t1.content, t1.error_message, t1.status, t1.biz_id, t1.request_id, t1.created_by, t1.created_at, t1.updated_by, t1.updated_at</sql>
+    <select id="selectById" parameterType="Long" resultMap="SysSmsRecordsResult">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_sms_records
+        where id = #{id}
+    </select>
+    
+    <select id="selectList" resultMap="SysSmsRecordsResult">
+        select
+        <include refid="Base_Column_List_Combine"/>
+        from sys_sms_records t1
+        <where>
+            <if test="templateId != null and templateId != ''"> and t1.template_id = #{templateId}</if>
+            <if test="recipientPhone != null and recipientPhone != ''"> and t1.recipient_phone = #{recipientPhone}</if>
+            <if test="status != null and status != ''"> and t1.status = #{status}</if>
+        </where>
+    </select>
+    
+    <insert id="insert" parameterType="com.soar.system.domain.SysSmsRecords">
+        insert into sys_sms_records
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null">id,</if>
+			<if test="templateId != null and templateId != ''">template_id,</if>
+			<if test="taskId != null and taskId != ''">task_id,</if>
+			<if test="recipientPhone != null and recipientPhone != ''">recipient_phone,</if>
+			<if test="content != null and content != ''">content,</if>
+			<if test="errorMessage != null and errorMessage != ''">error_message,</if>
+			<if test="status != null and status != ''">status,</if>
+            <if test="bizId != null and bizId != ''">biz_id,</if>
+            <if test="requestId != null and requestId != ''">request_id,</if>
+			<if test="createdBy != null">created_by,</if>
+			<if test="createdAt != null">created_at,</if>
+			<if test="updatedBy != null">updated_by,</if>
+			<if test="updatedAt != null">updated_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="templateId != null and templateId != ''">#{templateId},</if>
+            <if test="taskId != null and taskId != ''">#{taskId},</if>
+            <if test="recipientPhone != null and recipientPhone != ''">#{recipientPhone},</if>
+            <if test="content != null and content != ''">#{content},</if>
+            <if test="errorMessage != null and errorMessage != ''">#{errorMessage},</if>
+            <if test="status != null and status != ''">#{status},</if>
+            <if test="bizId != null and bizId != ''">#{bizId},</if>
+            <if test="requestId != null and requestId != ''">#{requestId},</if>
+            <if test="createdBy != null">#{createdBy},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+            <if test="updatedBy != null">#{updatedBy},</if>
+            <if test="updatedAt != null">#{updatedAt},</if>
+        </trim>
+    </insert>
+	 
+    <update id="updateById" parameterType="com.soar.system.domain.SysSmsRecords">
+        update sys_sms_records
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="templateId != null and templateId != ''">template_id = #{templateId},</if>
+            <if test="taskId != null">task_id = #{taskId},</if>
+            <if test="recipientPhone != null and recipientPhone != ''">recipient_phone = #{recipientPhone},</if>
+            <if test="content != null and content != ''">content = #{content},</if>
+            <if test="errorMessage != null">error_message = #{errorMessage},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="bizId != null and bizId != ''">biz_id = #{bizId},</if>
+            <if test="requestId != null and requestId != ''">request_id = #{requestId},</if>
+            <if test="createdBy != null">created_by = #{createdBy},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="updatedBy != null">updated_by = #{updatedBy},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+	
+    <delete id="deleteById" parameterType="Long">
+        delete from sys_sms_records where id = #{id}
+    </delete>
+	
+    <delete id="deleteByIds" parameterType="java.util.List">
+        delete from sys_sms_records where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+        #{id}
+        </foreach>
+    </delete>
+    
+</mapper>

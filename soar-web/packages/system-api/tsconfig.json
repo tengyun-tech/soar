@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "declaration": true,
+    "declarationMap": true,
+    "emitDeclarationOnly": true,
+    "outDir": "./dist/types",
+    "rootDir": "./src",
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "sourceMap": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "lib": ["ESNext", "DOM"],
+    "paths": {
+      "@soar/http": ["../http/dist/types/index.d.ts"],
+      "@soar/http/*": ["../http/dist/types/*"],
+      "@soar/shared": ["../shared/dist/types/index.d.ts"],
+      "@soar/shared/*": ["../shared/dist/types/*"]
+    },
+    "skipLibCheck": true
+  },
+  "references": [
+    { "path": "../http" },
+    { "path": "../shared" }
+  ],
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.d.ts",
+    "../shared/src/types/index.d.ts"
+  ]
+}

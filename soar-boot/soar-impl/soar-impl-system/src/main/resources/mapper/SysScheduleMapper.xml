@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soar.system.mapper.SysScheduleMapper">
+
+    <resultMap type="com.soar.system.domain.SysSchedule" id="ScheduleResult">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="content" property="content"/>
+        <result column="status" property="state"/>
+        <result column="url" property="url"/>
+        <result column="priority" property="priority"/>
+        <result column="start_date" property="startDate"/>
+        <result column="end_date" property="endDate"/>
+        <result column="finish_time" property="finishTime"/>
+        <result column="created_by" property="createdBy"/>
+        <result column="created_by_name" property="createByName"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_by" property="updatedBy"/>
+        <result column="updated_by_name" property="updateByName"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+         id, title, content, status, url, priority, start_date, end_date, finish_time, created_by, created_at, updated_by, updated_at	</sql>
+    <sql id="Base_Column_List_Combine">
+         t1.id, t1.title, t1.content, t1.status, t1.url, t1.priority, t1.start_date, t1.end_date, t1.finish_time, t1.created_by, t1.created_at, t1.updated_by, t1.updated_at    </sql>
+    <select id="selectById" parameterType="Long" resultMap="ScheduleResult">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_schedule
+        where id = #{id}
+    </select>
+
+    <select id="listTaskInfoByMonth" resultMap="ScheduleResult">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_schedule
+        where created_by = #{userId}
+        and (to_char(start_date, 'YYYY-MM') = #{yearMonth}
+            or to_char(end_date, 'YYYY-MM') = #{yearMonth}
+            or (status != '2' and end_date is null and to_char(start_date, 'YYYY-MM') <![CDATA[<=]]> #{yearMonth}))
+         order by start_date
+    </select>
+
+    <select id="selectList" resultMap="ScheduleResult">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_schedule
+        <where>
+            <if test="title != null and title != ''"> and title like concat('%',#{title},'%')</if>
+            <if test="state != null and state != ''"> and status = #{state}</if>
+            <if test="priority != null and priority != ''"> and priority = #{priority}</if>
+            <if test="createdBy != null"> and created_by = #{createdBy}</if>
+        </where>
+    </select>
+
+    <insert id="insert" parameterType="com.soar.system.domain.SysSchedule">
+        insert into sys_schedule
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null">id,</if>
+			<if test="title != null and title != ''">title,</if>
+			<if test="content != null and content != ''">content,</if>
+			<if test="state != null and state != ''">status,</if>
+			<if test="url != null and url != ''">url,</if>
+			<if test="priority != null and priority != ''">priority,</if>
+			<if test="startDate != null">start_date,</if>
+			<if test="endDate != null">end_date,</if>
+            <if test="finishTime != null">finish_time,</if>
+			<if test="createdBy != null">created_by,</if>
+			<if test="createdAt != null">created_at,</if>
+			<if test="updatedBy != null">updated_by,</if>
+			<if test="updatedAt != null">updated_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="title != null and title != ''">#{title},</if>
+            <if test="content != null and content != ''">#{content},</if>
+            <if test="state != null and state != ''">#{state},</if>
+            <if test="url != null and url != ''">#{url},</if>
+            <if test="priority != null and priority != ''">#{priority},</if>
+            <if test="startDate != null">#{startDate},</if>
+            <if test="endDate != null">#{endDate},</if>
+            <if test="finishTime != null">#{finishTime},</if>
+            <if test="createdBy != null">#{createdBy},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+            <if test="updatedBy != null">#{updatedBy},</if>
+            <if test="updatedAt != null">#{updatedAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.soar.system.domain.SysSchedule">
+        update sys_schedule
+        <trim prefix="SET" suffixOverrides=",">
+                        <if test="title != null and title != ''">title = #{title},</if>
+            content = #{content},
+            <if test="state != null">status = #{state},</if>
+            url = #{url},
+            <if test="priority != null and priority != ''">priority = #{priority},</if>
+            <if test="startDate != null">start_date = #{startDate},</if>
+            end_date = #{endDate},
+            <if test="finishTime != null">finish_time = #{finishTime},</if>
+            <if test="createdBy != null">created_by = #{createdBy},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="updatedBy != null">updated_by = #{updatedBy},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="Long">
+        delete from sys_schedule where id = #{id}
+    </delete>
+
+    <delete id="finishByIds" parameterType="java.util.List">
+        update sys_schedule set status = '2', finish_time = CURRENT_TIMESTAMP where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <delete id="deleteByIds" parameterType="java.util.List">
+        delete from sys_schedule where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+        #{id}
+        </foreach>
+    </delete>
+
+</mapper>

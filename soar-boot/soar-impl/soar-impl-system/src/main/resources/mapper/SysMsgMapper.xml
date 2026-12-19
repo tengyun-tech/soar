@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soar.system.mapper.SysMsgMapper">
+    
+    <resultMap type="com.soar.system.domain.SysMsg" id="SysMsgResult">
+        <id column="id" property="id"/>
+        <result column="message_id" property="msgId"/>
+        <result column="group_id" property="groupId"/>
+        <result column="message_type" property="type"/>
+        <result column="sender" property="sender"/>
+        <result column="receiver" property="receiver"/>
+        <result column="content" property="content"/>
+        <result column="reply_to_id" property="replyTo"/>
+        <result column="at_user" property="atUser"/>
+        <result column="is_read" property="readed"/>
+        <result column="created_by" property="createdBy"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_by" property="updatedBy"/>
+        <result column="updated_at" property="updatedAt"/>
+        <result column="sender_name" property="senderName"/>
+        <result column="receiver_name" property="receiverName"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+         id, message_id, group_id, message_type, sender_id, receiver_id, content, reply_to_id, at_user_id, is_read, created_by, created_at, updated_by, updated_at	</sql>
+    <sql id="Base_Column_List_Combine">
+         t1.id, t1.message_id, t1.group_id, t1.message_type, t1.sender_id, t1.receiver_id, t1.content, t1.reply_to_id, t1.at_user_id, t1.is_read, t1.created_by, t1.created_at, t1.updated_by, t1.updated_at    </sql>
+    <select id="selectById" parameterType="Long" resultMap="SysMsgResult">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_msg
+        where id = #{id}
+    </select>
+    
+    <select id="selectList" resultMap="SysMsgResult">
+        select
+        <include refid="Base_Column_List_Combine"/>, t2.name as sender_name,t3.name as receiver_name
+        from sys_msg t1
+            left join sys_user t2 on t1.sender_id = t2.id
+            left join sys_user t3 on t1.receiver_id = t3.id
+        <where>
+            <if test="msgId != null and msgId != ''"> and t1.message_id = #{msgId}</if>
+            <if test="groupId != null"> and t1.group_id = #{groupId}</if>
+            <if test="type != null and type != ''"> and t1.message_message_type = #{type}</if>
+            <if test="sender != null and sender != ''"> and t1.sender_id = #{sender}</if>
+            <if test="receiver != null and receiver != ''"> and t1.receiver_id = #{receiver}</if>
+            <if test="content != null and content != ''"> and t1.content like '%${content}%'</if>
+            <if test="readed != null and readed == 0"> and t1.is_read = 0</if>
+            <if test="readed != null and readed > 0"> and t1.is_read > 0</if>
+        </where>
+    </select>
+
+    <select id="userMsgList" resultMap="SysMsgResult">
+        select
+        <include refid="Base_Column_List_Combine"/>, t2.name as sender_name,t3.name as receiver_name
+        from sys_msg t1
+        left join sys_user t2 on t1.sender_id = t2.id
+        left join sys_user t3 on t1.receiver_id = t3.id
+        where
+            (t1.sender_id = #{userId} or t1.receiver_id = #{userId})
+            <if test="msgId != null and msgId != ''"> and t1.message_id = #{msgId}</if>
+            <if test="groupId != null"> and t1.group_id = #{groupId}</if>
+            <if test="type != null and type != ''"> and t1.message_message_type = #{type}</if>
+            <if test="content != null and content != ''"> and t1.content like '%${content}%'</if>
+            <if test="readed != null and readed == 0"> and t1.is_read = 0</if>
+            <if test="readed != null and readed > 0"> and t1.is_read > 0</if>
+        order by updated_at desc
+    </select>
+    
+    <insert id="insert" parameterType="com.soar.system.domain.SysMsg">
+        insert into sys_msg
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null">id,</if>
+			<if test="msgId != null and msgId != ''">message_id,</if>
+			<if test="groupId != null">group_id,</if>
+			<if test="type != null and type != ''">message_type,</if>
+			<if test="sender != null and sender != ''">sender_id,</if>
+			<if test="receiver != null and receiver != ''">receiver_id,</if>
+			<if test="content != null and content != ''">content,</if>
+			<if test="replyTo != null">reply_to_id,</if>
+			<if test="atUser != null and atUser != ''">at_user_id,</if>
+			<if test="readed != null">is_read,</if>
+			<if test="createdBy != null">created_by,</if>
+			<if test="createdAt != null">created_at,</if>
+			<if test="updatedBy != null">updated_by,</if>
+			<if test="updatedAt != null">updated_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="msgId != null and msgId != ''">#{msgId},</if>
+            <if test="groupId != null">#{groupId},</if>
+            <if test="type != null and type != ''">#{type},</if>
+            <if test="sender != null and sender != ''">#{sender},</if>
+            <if test="receiver != null and receiver != ''">#{receiver},</if>
+            <if test="content != null and content != ''">#{content},</if>
+            <if test="replyTo != null">#{replyTo},</if>
+            <if test="atUser != null and atUser != ''">#{atUser},</if>
+            <if test="readed != null">#{readed},</if>
+            <if test="createdBy != null">#{createdBy},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+            <if test="updatedBy != null">#{updatedBy},</if>
+            <if test="updatedAt != null">#{updatedAt},</if>
+        </trim>
+    </insert>
+	 
+    <update id="updateById" parameterType="com.soar.system.domain.SysMsg">
+        update sys_msg
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="msgId != null">message_id = #{msgId},</if>
+            <if test="groupId != null">group_id = #{groupId},</if>
+            <if test="type != null">message_type = #{type},</if>
+            <if test="sender != null">sender_id = #{sender},</if>
+            <if test="receiver != null">receiver_id = #{receiver},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="replyTo != null">reply_to_id = #{replyTo},</if>
+            <if test="atUser != null">at_user_id = #{atUser},</if>
+            <if test="readed != null">is_read = #{readed},</if>
+            <if test="createdBy != null">created_by = #{createdBy},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="updatedBy != null">updated_by = #{updatedBy},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="readAll" parameterType="java.lang.Long">
+        update sys_msg set is_read = 1 where receiver_id = #{userId} and (is_read=0 or is_read is null)
+    </update>
+	
+    <delete id="deleteById" parameterType="Long">
+        delete from sys_msg where id = #{id}
+    </delete>
+	
+    <delete id="deleteByIds" parameterType="java.util.List">
+        delete from sys_msg where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+        #{id}
+        </foreach>
+    </delete>
+
+    <delete id="deleteBySender">
+        delete from sys_msg where sender_id = #{sender}
+    </delete>
+    
+</mapper>

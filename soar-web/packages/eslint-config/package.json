@@ -1,0 +1,19 @@
+{
+  "name": "@soar/eslint-config",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "exports": {
+    ".": "./index.cjs",
+    "./flat": "./flat.mjs",
+    "./vue": "./vue.cjs"
+  },
+  "private": false,
+  "publishConfig": {
+    "access": "restricted",
+    "tag": "latest"
+  },
+  "peerDependencies": {
+    "eslint": "^9.0.0",
+    "typescript": "^5.0.0"
+  }
+}

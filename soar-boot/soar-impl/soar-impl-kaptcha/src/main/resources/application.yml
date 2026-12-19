@@ -1,0 +1,13 @@
+#验证码配置信息
+kaptcha:
+    border:
+        enabled: false
+    cache:
+        #验证码缓存类型，前后端分离缓存在redis
+        type: redis
+        #验证码类型，字符类型和算数
+    type: math
+    #验证码高度
+    height: 38
+    #验证码宽度
+    width: 130

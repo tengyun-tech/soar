@@ -1,0 +1,84 @@
+{
+  "compilerOptions": {
+    "composite": false,
+    "declaration": true,
+    // 產生 .d.ts
+    "declarationMap": true,
+    // 產生 .d.ts.map（方便 debug）
+    "emitDeclarationOnly": true,
+    // 只產生宣告檔，不產生 .js
+    "outDir": "./dist/types",
+    // 把 .d.ts 統一輸出到 dist/types
+    "rootDir": "./src",
+    "target": "ESNext",
+    "useDefineForClassFields": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "jsx": "preserve",
+    "sourceMap": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "lib": [
+      "ESNext",
+      "DOM"
+    ],
+    "skipLibCheck": true,
+    "types": [
+      "vite/client"
+    ],
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ],
+      "@soar/auth": ["../../packages/auth/dist/types/index.d.ts"],
+      "@soar/auth/*": ["../../packages/auth/dist/types/*"],
+      "@soar/config": ["../../packages/config/dist/types/index.d.ts"],
+      "@soar/config/*": ["../../packages/config/dist/types/*"],
+      "@soar/http": ["../../packages/http/dist/types/index.d.ts"],
+      "@soar/http/*": ["../../packages/http/dist/types/*"],
+      "@soar/shared": ["../../packages/shared/dist/types/index.d.ts"],
+      "@soar/shared/*": ["../../packages/shared/dist/types/*"],
+      "@soar/system-api": ["../../packages/system-api/dist/types/index.d.ts"],
+      "@soar/system-api/*": ["../../packages/system-api/dist/types/*"],
+      "@soar/system-runtime": ["../../packages/system-runtime/dist/types/index.d.ts"],
+      "@soar/system-runtime/*": ["../../packages/system-runtime/dist/types/*"],
+      "@soar/core/*": ["../../packages/core/dist/types/*"],
+      "@soar/component/*": ["../../packages/component/dist/types/*"]
+    }
+  },
+  "references": [
+    {
+      "path": "../../packages/auth"
+    },
+    {
+      "path": "../../packages/http"
+    },
+    {
+      "path": "../../packages/config"
+    },
+    {
+      "path": "../../packages/shared"
+    },
+    {
+      "path": "../../packages/system-api"
+    },
+    {
+      "path": "../../packages/system-runtime"
+    },
+    {
+      "path": "../../packages/core"
+    },
+    {
+      "path": "../../packages/component"
+    }
+  ],
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.d.ts",
+    "src/**/*.tsx",
+    "src/**/*.vue",
+    "../../packages/shared/src/types/index.d.ts"
+  ]
+}

@@ -1,0 +1,23 @@
+[data-theme='blue'] {
+  --header-bkcolor-primary: #005294;
+  --header-bkcolor-secondary: #005294;
+  --header-bkcolor: radial-gradient(circle, var(--header-bkcolor-primary), var(--header-bkcolor-secondary));
+  --header-fgcolor: white;
+  --header-bkcolor-active: #013a6b;
+  --header-height: 60px;
+  --el-menu-text-color: #212121 !important;
+  --el-menu-hover-text-color: #acd2c5 !important;
+  --el-menu-bg-color: #ffffff !important;
+  --el-menu-hover-bg-color: rgb(211, 211, 211) !important;
+  --el-menu-active-color: #2973c0 !important;
+  --el-menu-header-bgcolor-active: #e1e5f6 !important;
+  --el-menu-header-fgcolor-active: #212121 !important;
+  --el-menu-header-border-color: #eeeeee !important;
+  --el-menu-level: 1;
+  --el-aside-width: 220px;
+  --el-aside-border: 1px solid #eeeeee;
+
+  .aside-collapse {
+    --el-aside-width: 64px;
+  }
+}

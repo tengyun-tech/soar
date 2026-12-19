@@ -1,0 +1,10 @@
+spring:
+  cloud:
+    nacos:
+      config:
+        enabled: ${SOAR_NACOS_CONFIG_ENABLED:true}
+      discovery:
+        enabled: ${SOAR_NACOS_DISCOVERY_ENABLED:true}
+
+project:
+  mode: prod

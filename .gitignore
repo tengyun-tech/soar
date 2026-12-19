@@ -1,0 +1,15 @@
+.DS_Store
+.idea/
+.vscode/
+dist/
+coverage/
+node_modules/
+target/
+.pnpm-store/
+.mvn/
+*.log
+test-results/
+.mf/
+artifacts/
+__pycache__/
+*.pyc

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soar.system.mapper.SysArticleMapper">
+    
+    <resultMap type="com.soar.system.domain.SysArticle" id="SysArticleResult">
+        <id column="id" property="id"/>
+        <result column="topic" property="topic"/>
+        <result column="parent_id" property="pid"/>
+        <result column="topic_title" property="topicTitle"/>
+        <result column="article_type" property="type"/>
+        <result column="title" property="title"/>
+        <result column="content" property="content"/>
+        <result column="created_by" property="createdBy"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_by" property="updatedBy"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+    <resultMap id="TopicMap" type="java.util.Map">
+        <result column="value" property="value"/>
+        <result column="label" property="label"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+         id, topic, parent_id, topic_title, article_type, title, created_by, created_at, updated_by, updated_at	</sql>
+    <sql id="Base_Column_List_Combine">
+         t1.id, t1.topic, t1.parent_id, t1.topic_title, t1.article_type, t1.title, t1.created_by, t1.created_at, t1.updated_by, t1.updated_at    </sql>
+    <select id="selectById" parameterType="Long" resultMap="SysArticleResult">
+        select
+        <include refid="Base_Column_List"/>,content
+        from sys_article
+        where id = #{id}
+    </select>
+
+    <select id="selectList" resultMap="SysArticleResult">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_article
+        <where>
+            <if test="topic != null and topic != ''"> and topic = #{topic}</if>
+            <if test="pid != null"> and parent_id = #{pid}</if>
+            <if test="topicTitle != null and topicTitle != ''"> and topic_title = #{topicTitle}</if>
+            <if test="type != null"> and article_type = #{type}</if>
+            <if test="title != null and title != ''"> and title like concat('%',#{title},'%')</if>
+        </where>
+    </select>
+    
+    <insert id="insert" parameterType="com.soar.system.domain.SysArticle">
+        insert into sys_article
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null">id,</if>
+			<if test="topic != null and topic != ''">topic,</if>
+			<if test="pid != null">parent_id,</if>
+			<if test="topicTitle != null and topicTitle != ''">topic_title,</if>
+			<if test="type != null">article_type,</if>
+			<if test="title != null and title != ''">title,</if>
+			<if test="content != null and content != ''">content,</if>
+			<if test="createdBy != null">created_by,</if>
+			<if test="createdAt != null">created_at,</if>
+			<if test="updatedBy != null">updated_by,</if>
+			<if test="updatedAt != null">updated_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="topic != null and topic != ''">#{topic},</if>
+            <if test="pid != null">#{pid},</if>
+            <if test="topicTitle != null and topicTitle != ''">#{topicTitle},</if>
+            <if test="type != null">#{type},</if>
+            <if test="title != null and title != ''">#{title},</if>
+            <if test="content != null and content != ''">#{content},</if>
+            <if test="createdBy != null">#{createdBy},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+            <if test="updatedBy != null">#{updatedBy},</if>
+            <if test="updatedAt != null">#{updatedAt},</if>
+        </trim>
+    </insert>
+	 
+    <update id="updateById" parameterType="com.soar.system.domain.SysArticle">
+        update sys_article
+        <trim prefix="SET" suffixOverrides=",">
+                        <if test="topic != null">topic = #{topic},</if>
+            <if test="pid != null">parent_id = #{pid},</if>
+            <if test="topicTitle != null">topic_title = #{topicTitle},</if>
+            <if test="type != null">article_type = #{type},</if>
+            <if test="title != null">title = #{title},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="createdBy != null">created_by = #{createdBy},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="updatedBy != null">updated_by = #{updatedBy},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+	
+    <delete id="deleteById" parameterType="Long">
+        delete from sys_article where id = #{id}
+    </delete>
+	
+    <delete id="deleteByIds" parameterType="java.lang.Long">
+        delete from sys_article where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+        #{id}
+        </foreach>
+    </delete>
+
+    <select id="getMaxTopic" resultType="java.lang.String">
+        select max(topic) from sys_article
+    </select>
+
+    <select id="topicList" resultMap="TopicMap">
+        select topic as value, topic_title as label from sys_article group by topic,topic_title
+    </select>
+</mapper>

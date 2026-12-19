@@ -1,0 +1,3 @@
+sms:
+    enable: false
+    sms-type: aliyun

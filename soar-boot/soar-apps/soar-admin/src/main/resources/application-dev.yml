@@ -1,0 +1,30 @@
+spring:
+  cloud:
+    nacos:
+      config:
+        enabled: false
+      discovery:
+        enabled: false
+  datasource:
+    druid:
+      driver-class-name: org.postgresql.Driver
+      url: "${SOAR_DB_URL:}"
+      username: "${SOAR_DB_USERNAME:postgres}"
+      password: "${SOAR_DB_PASSWORD:}"
+      stat-view-servlet:
+        enabled: true
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      password: "${SOAR_REDIS_PASSWORD:}"
+      database: 0
+project:
+  mode: dev
+  profile: ${SOAR_FILE_STORAGE:${user.home}/.soar/files}
+  external-url: http://127.0.0.1:8081
+logging:
+  level:
+    com.soar: debug
+token:
+  secret-key: "${SOAR_TOKEN_SECRET:}"

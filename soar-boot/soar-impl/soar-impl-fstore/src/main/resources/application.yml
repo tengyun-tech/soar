@@ -1,0 +1,26 @@
+fstore:
+    #是否打开文件服务器存储
+    #是否打开存储并不会影响文件服务器的初始化，所以下面的文件服务如果导入了相应的依赖，会自动初始化
+    enable: false
+    #文件存储服务器类型
+    store-type: minio
+    #访问路径缓存时间
+    file-cache-max-time: 5
+    #是否开启文件缓存，当打开了文件存储服务时，需要选择是否开启
+    #开启会降低对文件存储服务的访问次数，加大应用对硬盘的占用
+    cache-enable: true
+    #限制的文件大小，单位：Mb
+    max-size: 50
+    oss:
+        oss-access-key-id:
+        oss-access-key-secret:
+        oss-endpoint:
+        bucket-name:
+
+    minio:
+        url: localhost
+        port: 9000
+        access-key: admin
+        secret-key: admin123
+        bucket-name: data
+        secure: false

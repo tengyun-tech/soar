@@ -1,0 +1,15 @@
+{
+  "messages": {
+    "login": {
+      "username": "Username/Email",
+      "username_empty": "Username can't be empty",
+      "password": "Password",
+      "password_empty": "Password can't be empty",
+      "error": "Login failed",
+      "login": "Login",
+      "logging_in": "Logging in...",
+      "remember_me": "Remember me",
+      "forgot_password": "Forgot Password？"
+    }
+  }
+}

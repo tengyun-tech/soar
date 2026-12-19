@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="${packageName}.${moduleName}.mapper.${ClassName}Mapper">
+    
+    <resultMap type="${packageName}.${moduleName}.domain.${ClassName}" id="${ClassName}Result">
+#foreach ($column in $columns)
+#if($column.columnName == $pkColumn.columnName)
+        <id column="${column.columnName}" property="${column.javaField}"/>
+#else
+        <result column="${column.columnName}" property="${column.javaField}"/>
+#end
+#end
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        #foreach($column in $columns) $column.columnName#if($velocityCount != $columns.size()),#end#end
+	</sql>
+    <sql id="Base_Column_List_Combine">
+        #foreach($column in $columns) t1.$column.columnName#if($velocityCount != $columns.size()),#end#end
+    </sql>
+    <select id="selectById" resultMap="${ClassName}Result">
+        select
+        <include refid="Base_Column_List"/>
+        from ${tableName}
+        where ${pkColumn.columnName} = #{${pkColumn.javaField}}
+    </select>
+    
+    <select id="selectList" resultMap="${ClassName}Result">
+        select
+        <include refid="Base_Column_List_Combine"/>
+        from ${tableName} t1
+        <where>
+#foreach($column in $queryColumns)
+#if($column.javaType=="String" && $column.queryType=="LIKE")
+            <if test="$column.javaField != null#if($column.javaType=='String') and $column.javaField.trim() != ''#end"> and t1.$column.columnName like concat('%',#{$column.javaField},'%')</if>
+#elseif($column.htmlType=="datetime" && $column.queryType == "BETWEEN")
+            <if test="${column.javaField}Start != null"> and t1.$column.columnName <![CDATA[>=]]> #{${column.javaField}Start}</if>
+            <if test="${column.javaField}End != null"> and t1.$column.columnName <![CDATA[<=]]> #{${column.javaField}End}</if>
+#else
+            <if test="$column.javaField != null#if($column.javaType=='String') and $column.javaField.trim() != ''#end"> and t1.$column.columnName #if($column.queryType=="EQ")=#elseif($column.queryType=="NE")!=#elseif($column.queryType=="GT")<![CDATA[>]]>#elseif($column.queryType=="GTE")<![CDATA[>=]]>#elseif($column.queryType=="LT")<![CDATA[<]]>#elseif($column.queryType=="LTE")<![CDATA[<=]]>#end #{$column.javaField}</if>
+#end
+#end
+        </where>
+    </select>
+    
+    <insert id="insert" parameterType="${packageName}.${moduleName}.domain.${ClassName}"#if($pkColumn.increment) useGeneratedKeys="true" keyProperty="$pkColumn.javaField"#end>
+        insert into ${tableName}
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+#foreach($column in $columns)
+#if($column.columnName != $pkColumn.columnName || !$pkColumn.increment)
+			<if test="$column.javaField != null#if($column.javaType=='String') and $column.javaField.trim() != ''#end">$column.columnName,</if>
+#end
+#end
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+#foreach($column in $columns)
+#if($column.columnName != $pkColumn.columnName || !$pkColumn.increment)
+            <if test="$column.javaField != null#if($column.javaType=='String') and $column.javaField.trim() != ''#end">#{$column.javaField},</if>
+#end			
+#end
+        </trim>
+    </insert>
+	 
+    <update id="updateById" parameterType="${packageName}.${moduleName}.domain.${ClassName}">
+        update ${tableName}
+        <trim prefix="SET" suffixOverrides=",">
+#foreach($column in $columns)
+#if($column.columnName != $pkColumn.columnName)
+            <if test="$column.javaField != null">$column.columnName = #{$column.javaField},</if>
+#end
+#end
+        </trim>
+        where ${pkColumn.columnName} = #{${pkColumn.javaField}}
+    </update>
+	
+    <delete id="deleteById">
+        delete from ${tableName} where ${pkColumn.columnName} = #{${pkColumn.javaField}}
+    </delete>
+	
+    <delete id="deleteByIds" parameterType="java.util.List">
+        delete from ${tableName} where ${pkColumn.columnName} in
+        <foreach item="${pkColumn.javaField}" collection="array" open="(" separator="," close=")">
+        #{${pkColumn.javaField}}
+        </foreach>
+    </delete>
+    
+</mapper>

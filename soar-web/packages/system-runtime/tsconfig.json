@@ -1,0 +1,46 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "declaration": true,
+    "declarationMap": true,
+    "emitDeclarationOnly": true,
+    "outDir": "./dist/types",
+    "rootDir": "./src",
+    "target": "ESNext",
+    "useDefineForClassFields": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "jsx": "preserve",
+    "sourceMap": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "lib": ["ESNext", "DOM"],
+    "paths": {
+      "@soar/component/*": ["../component/dist/types/*"],
+      "@soar/config": ["../config/dist/types/index.d.ts"],
+      "@soar/config/*": ["../config/dist/types/*"],
+      "@soar/core/*": ["../core/dist/types/*"],
+      "@soar/shared": ["../shared/dist/types/index.d.ts"],
+      "@soar/shared/*": ["../shared/dist/types/*"],
+      "@soar/system-api": ["../system-api/dist/types/index.d.ts"],
+      "@soar/system-api/*": ["../system-api/dist/types/*"]
+    },
+    "skipLibCheck": true
+  },
+  "references": [
+    { "path": "../component" },
+    { "path": "../config" },
+    { "path": "../core" },
+    { "path": "../shared" },
+    { "path": "../system-api" }
+  ],
+  "include": [
+    "src/*.vue",
+    "src/**/*.ts",
+    "src/**/*.d.ts",
+    "src/**/*.vue",
+    "../shared/src/types/index.d.ts"
+  ]
+}

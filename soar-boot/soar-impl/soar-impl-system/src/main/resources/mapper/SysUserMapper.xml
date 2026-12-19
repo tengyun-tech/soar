@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soar.system.mapper.SysUserMapper">
+
+    <resultMap id="BaseResultMap" type="com.soar.system.domain.SysUser">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="dept_id" property="deptId"/>
+        <result column="org_id" property="orgId"/>
+        <result column="org_name" property="orgName"/>
+        <result column="dept_name" property="deptName"/>
+        <result column="user_name" jdbcType="VARCHAR" property="userName"/>
+        <result column="password" jdbcType="VARCHAR" property="password"/>
+        <result column="password_time" jdbcType="TIMESTAMP" property="passwordTime"/>
+        <result column="salt" jdbcType="VARCHAR" property="salt"/>
+        <result column="name" jdbcType="VARCHAR" property="name"/>
+        <result column="avatar" jdbcType="VARCHAR" property="avatar"/>
+        <result column="sex" jdbcType="INTEGER" property="sex"/>
+        <result column="email" jdbcType="VARCHAR" property="email" typeHandler="EncryptHandler"/>
+        <result column="phone_number" jdbcType="VARCHAR" property="phoneNumber" typeHandler="EncryptHandler"/>
+        <result column="birthday" jdbcType="TIMESTAMP" property="birthday"/>
+        <result column="status" jdbcType="INTEGER" property="status"/>
+        <result column="user_type" jdbcType="VARCHAR" property="userType"/>
+        <result column="del_flag" jdbcType="INTEGER" property="delFlag"/>
+        <result column="login_ip" jdbcType="VARCHAR" property="loginIp"/>
+        <result column="login_date" jdbcType="TIMESTAMP" property="loginDate"/>
+        <result column="login_date_phone" jdbcType="TIMESTAMP" property="loginDatePhone"/>
+        <result column="login_failed_cnt" jdbcType="INTEGER" property="loginFailedCnt"/>
+        <result column="created_by" jdbcType="BIGINT" property="createdBy"/>
+        <result column="created_at" jdbcType="TIMESTAMP" property="createdAt"/>
+        <result column="updated_by" jdbcType="BIGINT" property="updatedBy"/>
+        <result column="updated_at" jdbcType="TIMESTAMP" property="updatedAt"/>
+        <result column="remark" jdbcType="VARCHAR" property="remark"/>
+        <result column="sso_user_id" jdbcType="VARCHAR" property="ssoUser"/>
+    </resultMap>
+
+    <resultMap id="BaseResultMap-ext" extends="BaseResultMap" type="com.soar.system.domain.SysUser">
+        <association column="dept_id" property="dept" select="com.soar.system.mapper.SysDeptMapper.selectById"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,dept_id, org_id, user_name, password,name, avatar,sex,email,phone_number,birthday,salt,status,del_flag,login_ip,login_date,created_by,created_at,updated_by,updated_at,user_type,login_date_phone,login_failed_cnt,password_time,remark,sso_user_id
+    </sql>
+    <sql id="Base_Column_List_Combine">
+        t1.id,t1.dept_id, t1.org_id, t1.user_name, t1.name, t1.avatar, t1.sex, t1.email, t1.phone_number, t1.birthday, t1.status, t1.del_flag,t1.login_ip,t1.login_date, t1.created_by, t1.created_at,t1.updated_by, t1.updated_at, t1.user_type,t1.login_date_phone,t1.login_failed_cnt,t1.password_time, t1.remark, t1.sso_user_id
+    </sql>
+    <sql id="Base_Column_List_Login">
+        t1.id,t1.dept_id, t1.org_id, t1.user_name, t1.password, t1.name, t1.avatar, t1.sex, t1.email, t1.phone_number, t1.birthday, t1.salt, t1.status, t1.del_flag,t1.login_ip,t1.login_date, t1.created_by, t1.created_at,t1.updated_by, t1.updated_at, t1.user_type,t1.login_date_phone,t1.login_failed_cnt,t1.password_time, t1.remark, t1.sso_user_id
+    </sql>
+    <select id="selectById" parameterType="Long" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_user
+        where id = #{id}
+    </select>
+
+    <select id="selectByUserName" resultMap="BaseResultMap-ext">
+        select
+        <include refid="Base_Column_List_Login"/>,t2.dept_name, t3.org_name
+        from sys_user t1
+        left join sys_dept t2 on t1.dept_id = t2.id
+        left join sys_org t3 on t1.org_id = t3.id
+        where t1.user_name = #{userName,jdbcType=VARCHAR}
+    </select>
+
+    <select id="selectByPhone" resultMap="BaseResultMap-ext">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_user
+        where phone_number = #{phone,jdbcType=VARCHAR,typeHandler=EncryptHandler}
+    </select>
+
+    <select id="selectByEmail" resultMap="BaseResultMap-ext">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_user
+        where email = #{email,jdbcType=VARCHAR,typeHandler=EncryptHandler}
+    </select>
+
+    <select id="selectBySsoUser" parameterType="String" resultMap="BaseResultMap-ext">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_user
+        where sso_user_id = #{ssoUser,jdbcType=VARCHAR}
+    </select>
+
+    <select id="selectByDept" resultMap="BaseResultMap-ext">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_user where dept_id in
+        <foreach collection="deptIds" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+
+    <select id="selectList" parameterType="com.soar.system.domain.SysUser" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List_Combine"/>, t2.dept_name
+        from sys_user t1 left join sys_dept t2 on t1.dept_id = t2.id
+        <where>
+            <if test="userName != null and userName != ''">
+                AND t1.user_name like concat('%', #{userName}, '%')
+            </if>
+            <if test="name != null and name != ''">
+                AND t1.name like concat('%', #{name}, '%')
+            </if>
+            <if test="status != null">
+                AND t1.status = #{status}
+            </if>
+            <if test="sex != null">
+                AND t1.sex = #{sex}
+            </if>
+            <if test="deptId != null">
+                AND t1.dept_id = #{deptId}
+            </if>
+            <if test="deptIds != null and deptIds.size() > 0">
+                AND t1.dept_id in
+                <foreach collection="deptIds" item="id" open="(" separator="," close=")">
+                    #{id}
+                </foreach>
+            </if>
+            <if test="deptIds != null and deptIds.size() == 0">
+                AND 1 = 0
+            </if>
+            <if test="orgId != null">
+                AND t1.org_id = #{orgId}
+            </if>
+            <if test="deptName != null and deptName != ''">
+                AND t2.dept_name like concat('%', #{deptName}, '%')
+            </if>
+            <if test="phoneNumber != null and phoneNumber != ''">
+                AND t1.phone_number like concat('%', #{phoneNumber, typeHandler=EncryptHandler}, '%')
+            </if>
+            <if test="delFlag != null">
+                AND t1.del_flag = #{delFlag}
+            </if>
+            <if test="userType != null and userType != ''">
+                AND t1.user_type = #{userType}
+            </if>
+        </where>
+    </select>
+    <update id="update" parameterType="com.soar.system.domain.SysUser">
+        update sys_user
+        <set>
+                        <if test="deptId != null">dept_id = #{deptId},</if>
+            <if test="orgId != null">org_id = #{orgId},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="userName != null">user_name = #{userName},</if>
+            <if test="email != null">email = #{email, typeHandler=EncryptHandler},</if>
+            <if test="phoneNumber != null">phone_number = #{phoneNumber, typeHandler=EncryptHandler},</if>
+            <if test="birthday != null">birthday = #{birthday},</if>
+            <if test="sex != null">sex = #{sex},</if>
+            <if test="avatar != null">avatar = #{avatar},</if>
+            <if test="password != null and password!=''">password = #{password},</if>
+            <if test="salt != null and salt!=''">salt = #{salt},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="loginIp != null">login_ip = #{loginIp},</if>
+            <if test="loginDate != null">login_date = #{loginDate},</if>
+            <if test="updatedBy != null">updated_by = #{updatedBy},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="ssoUser != null">sso_user_id = #{ssoUser},</if>
+            <if test="userType != null">user_type = #{userType},</if>
+            <if test="loginDatePhone != null">login_date_phone = #{loginDatePhone},</if>
+            <if test="loginFailedCnt != null">login_failed_cnt = #{loginFailedCnt},</if>
+            <if test="passwordTime != null">password_time = #{passwordTime},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+            updated_at = CURRENT_TIMESTAMP
+        </set>
+        where id = #{id}
+    </update>
+
+    <insert id="insert" parameterType="com.soar.system.domain.SysUser">
+        insert into sys_user
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+        <if test="id != null and id != 0">id,</if>
+        <if test="deptId != null">dept_id,</if>
+        <if test="orgId != null">org_id,</if>
+        <if test="name != null and name != ''">name,</if>
+        <if test="userName != null and userName != ''">user_name,</if>
+        <if test="email != null and email != ''">email,</if>
+        <if test="phoneNumber != null and phoneNumber != ''">phone_Number,</if>
+        <if test="birthday != null">birthday,</if>
+        <if test="sex != null">sex,</if>
+        <if test="password != null and password != ''">password,</if>
+        <if test="salt != null and salt != ''">salt,</if>
+        <if test="status != null">status,</if>
+        <if test="userType != null and userType != ''">user_type,</if>
+        <if test="loginDatePhone != null">login_date_phone,</if>
+        <if test="loginFailedCnt != null">login_failed_cnt,</if>
+        <if test="passwordTime != null">password_time,</if>
+        <if test="remark != null and remark != ''">remark,</if>
+        <if test="ssoUser != null and ssoUser != ''">sso_user_id,</if>
+        <if test="createdBy != null">created_by,</if>
+        <if test="createdAt != null">created_at,</if>
+        <if test="updatedBy != null">updated_by,</if>
+        <if test="updatedAt != null">updated_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+        <if test="id != null and id != ''">#{id},</if>
+        <if test="deptId != null">#{deptId},</if>
+        <if test="orgId != null">#{orgId},</if>
+        <if test="name != null and name != ''">#{name},</if>
+        <if test="userName != null and userName != ''">#{userName},</if>
+        <if test="email != null and email != ''">#{email, typeHandler=EncryptHandler},</if>
+        <if test="phoneNumber != null and phoneNumber != ''">#{phoneNumber, typeHandler=EncryptHandler},</if>
+        <if test="birthday != null">#{birthday},</if>
+        <if test="sex != null">#{sex},</if>
+        <if test="password != null and password != ''">#{password},</if>
+        <if test="salt != null and salt != ''">#{salt},</if>
+        <if test="status != null">#{status},</if>
+        <if test="userType != null and userType != ''">#{userType},</if>
+        <if test="loginDatePhone != null">#{loginDatePhone},</if>
+        <if test="loginFailedCnt != null">#{loginFailedCnt},</if>
+        <if test="passwordTime != null">#{passwordTime},</if>
+        <if test="remark != null and remark != ''">#{remark},</if>
+        <if test="ssoUser != null and ssoUser != ''">#{ssoUser},</if>
+        <if test="createdBy != null">#{createdBy},</if>
+        <if test="createdAt != null">#{createdAt},</if>
+        <if test="updatedBy != null">#{updatedBy},</if>
+        <if test="updatedAt != null">#{updatedAt},</if>
+        </trim>
+    </insert>
+
+    <delete id="deleteById">
+        <if test="force==true">
+            delete from sys_user
+        </if>
+        <if test="force==false">
+            update sys_user set del_flag = 1
+        </if>
+        where id = #{id}
+    </delete>
+
+    <delete id="deleteByIds">
+        <if test="force==true">
+            delete from sys_user
+        </if>
+        <if test="force==false">
+            update sys_user set del_flag = 1
+        </if>
+        where id in
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soar.system.mapper.SysNoticeMapper">
+    
+    <resultMap type="com.soar.system.domain.SysNotice" id="SysNoticeResult">
+        <id column="id" property="id"/>
+        <result column="cover" property="cover"/>
+        <result column="notice_type" property="type"/>
+        <result column="title" property="title"/>
+        <result column="description" property="description"/>
+        <result column="content" property="content"/>
+        <result column="file_count" property="fileCnt"/>
+        <result column="read_count" property="readCnt"/>
+        <result column="author" property="author"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="created_by" property="createdBy"/>
+        <result column="created_by_name" property="createByName"/>
+        <result column="updated_at" property="updatedAt"/>
+        <result column="updated_by" property="updatedBy"/>
+        <result column="updated_by_name" property="updateByName"/>
+        <result column="read_id" property="readId"/>
+    </resultMap>
+    <resultMap id="TypeCountResult" type="java.util.HashMap">
+        <result column="notice_type" property="type"/>
+        <result column="quantity" property="quantity"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, cover, notice_type, title, description, content, file_count, read_count, author, created_at, created_by, updated_at, updated_by
+    </sql>
+    <sql id="Base_Column_List_Combine">
+        t1.id, t1.cover, t1.notice_type, t1.title, t1.description, t1.content, t1.file_count, t1.read_count, t1.author, t1.created_at, t1.created_by, t1.updated_at, t1.updated_by
+    </sql>
+    <select id="selectById" parameterType="Long" resultMap="SysNoticeResult">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_notice
+        where id = #{id}
+    </select>
+
+    <select id="selectList" resultMap="SysNoticeResult">
+        select
+            <include refid="Base_Column_List_Combine"/>,t2.user_name as created_by_name, t3.user_name as updated_by_name
+        from sys_notice t1
+        left join sys_user t2 on t1.created_by = t2.id
+        left join sys_user t3 on t1.updated_by = t3.id
+        <where>
+            <if test="types != null and types != ''"> and t1.notice_type in (${types})</if>
+            <if test="title != null and title != ''"> and t1.title like concat('%',#{title},'%')</if>
+            <if test="description != null and description != ''"> and t1.description like concat('%',#{description},'%')</if>
+        </where>
+    </select>
+    
+    <insert id="insert" parameterType="com.soar.system.domain.SysNotice">
+        insert into sys_notice
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null">id,</if>
+			<if test="cover != null and cover != ''">cover,</if>
+			<if test="type != null">notice_type,</if>
+			<if test="title != null and title != ''">title,</if>
+			<if test="description != null and description != ''">description,</if>
+			<if test="content != null and content != ''">content,</if>
+			<if test="fileCnt != null">file_count,</if>
+			<if test="readCnt != null">read_count,</if>
+            <if test="author != null and author != ''">author,</if>
+			<if test="createdAt != null">created_at,</if>
+			<if test="createdBy != null">created_by,</if>
+			<if test="updatedAt != null">updated_at,</if>
+			<if test="updatedBy != null">updated_by,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="cover != null and cover != ''">#{cover},</if>
+            <if test="type != null">#{type},</if>
+            <if test="title != null and title != ''">#{title},</if>
+            <if test="description != null and description != ''">#{description},</if>
+            <if test="content != null and content != ''">#{content},</if>
+            <if test="fileCnt != null">#{fileCnt},</if>
+            <if test="readCnt != null">#{readCnt},</if>
+            <if test="author != null and author != ''">#{author},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+            <if test="createdBy != null">#{createdBy},</if>
+            <if test="updatedAt != null">#{updatedAt},</if>
+            <if test="updatedBy != null">#{updatedBy},</if>
+        </trim>
+    </insert>
+	 
+    <update id="updateById" parameterType="com.soar.system.domain.SysNotice">
+        update sys_notice
+        <trim prefix="SET" suffixOverrides=",">
+                        <if test="cover != null">cover = #{cover},</if>
+            <if test="type != null">notice_type = #{type},</if>
+            <if test="title != null">title = #{title},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="fileCnt != null">file_count = #{fileCnt},</if>
+            <if test="readCnt != null">read_count = #{readCnt},</if>
+            <if test="author != null">author = #{author},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="createdBy != null">created_by = #{createdBy},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+            <if test="updatedBy != null">updated_by = #{updatedBy},</if>
+        </trim>
+        where id = #{id}
+    </update>
+	
+    <delete id="deleteById" parameterType="Long">
+        delete from sys_notice where id = #{id}
+    </delete>
+	
+    <delete id="deleteByIds" parameterType="java.lang.Long">
+        delete from sys_notice where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+        #{id}
+        </foreach>
+    </delete>
+    
+    <select id="selectListByUser" resultMap="SysNoticeResult">
+        select
+        <include refid="Base_Column_List_Combine"/>, t2.read_id
+        from sys_notice t1 left join
+        (SELECT notice_id, max(id) as read_id from sys_notice_read where user_id = #{userId} group by notice_id) t2 on t1.id = t2.notice_id
+        <where>
+            (notice_type = 1 or notice_type =2 or (#{userId} in (select user_id from sys_notice_recv t2 where t1.id = t2.notice_id)))
+            <if test="types != null and types != ''"> and notice_type in (${types})</if>
+            <if test="title != null and title != ''"> and title = #{title}</if>
+            <if test="description != null and description != ''"> and description = #{description}</if>
+        </where>
+    </select>
+
+    <select id="unreadForUser" resultMap="TypeCountResult">
+        select
+            notice_type as type,
+            count(0) as quantity
+        from sys_notice t1 left join sys_notice_read t2 on t1.id = t2.notice_id and t2.user_id = #{userId}
+        <where>
+            (notice_type = 1 or notice_type =2 or (#{userId} in (select user_id from sys_notice_recv t2 where t1.id = t2.notice_id)))
+            and t2.id is null
+            <if test="types != null and types != ''"> and notice_type in (${types})</if>
+        </where>
+        group by notice_type
+    </select>
+</mapper>

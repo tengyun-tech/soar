@@ -1,0 +1,13 @@
+{
+  "name": "@soar/tsconfig",
+  "version": "1.0.0",
+  "private": false,
+  "publishConfig": {
+    "access": "restricted",
+    "tag": "latest"
+  },
+  "exports": {
+    "./base": "./base.json",
+    "./vue-library": "./vue-library.json"
+  }
+}

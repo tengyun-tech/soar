@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soar.system.mapper.SysParamMapper">
+
+    <resultMap type="com.soar.system.domain.SysParam" id="ParamResult">
+        <result property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="code" column="code"/>
+        <result property="value" column="value"/>
+        <result property="isBuiltin" column="is_builtin"/>
+        <result property="remark" column="remark"/>
+        <result property="createdBy" column="created_by"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedBy" column="updated_by"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+       id, name, code, value, is_builtin, remark, created_by, created_at, updated_by, updated_at
+    </sql>
+
+    <select id="selectById" parameterType="Long" resultMap="ParamResult">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_param
+        where id = #{id}
+    </select>
+
+    <select id="selectList" parameterType="com.soar.system.domain.SysParam" resultMap="ParamResult">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_param
+        <where>
+            <if test="name != null and name != ''">and name like concat('%', #{name}, '%')</if>
+            <if test="code != null and code != ''">and code like concat('%', #{code}, '%')</if>
+            <if test="isBuiltin != null">and is_builtin = #{isBuiltin}</if>
+            <if test="remark != null and remark != ''">and remark like concat('%', #{remark}, '%')</if>
+        </where>
+    </select>
+
+    <insert id="insert" parameterType="com.soar.system.domain.SysParam">
+        insert into sys_param
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="name != null and name != ''">name,</if>
+            <if test="code != null and code != ''">code,</if>
+            <if test="value != null and value != ''">value,</if>
+            <if test="isBuiltin != null">is_builtin,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="createdBy != null">created_by,</if>
+            created_at
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="code != null and code != ''">#{code},</if>
+            <if test="value != null and value != ''">#{value},</if>
+            <if test="isBuiltin != null">#{isBuiltin},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="createdBy != null">#{createdBy},</if>
+            CURRENT_TIMESTAMP
+        </trim>
+    </insert>
+
+    <update id="update" parameterType="com.soar.system.domain.SysParam">
+        update sys_param
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="code != null and code != ''">code = #{code},</if>
+            <if test="value != null and value != ''">value = #{value},</if>
+            <if test="isBuiltin != null">is_builtin = #{isBuiltin},</if>
+            <if test="remark != null and remark != ''">remark = #{remark},</if>
+            <if test="updatedBy != null">updated_by = #{updatedBy},</if>
+            updated_at = CURRENT_TIMESTAMP
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="Long">
+        delete from sys_param where id = #{value}
+    </delete>
+
+    <delete id="deleteByIds" parameterType="Long">
+        delete from sys_param where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    <select id="checkKeyUnique" parameterType="String" resultMap="ParamResult">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_param
+        where code = #{code}
+    </select>
+</mapper>

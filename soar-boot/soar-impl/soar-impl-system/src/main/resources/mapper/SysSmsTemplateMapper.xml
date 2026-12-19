@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soar.system.mapper.SysSmsTemplateMapper">
+    
+    <resultMap type="com.soar.system.domain.SysSmsTemplate" id="SysSmsTemplateResult">
+        <id column="id" property="id"/>
+        <result column="template_id" property="templateId"/>
+        <result column="template_name" property="templateName"/>
+        <result column="template_sn" property="templateSn"/>
+        <result column="content" property="content"/>
+        <result column="description" property="description"/>
+        <result column="status" property="status"/>
+        <result column="created_by" property="createdBy"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_by" property="updatedBy"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+         id, template_id, template_name, template_sn, content, description, status, created_by, created_at, updated_by, updated_at</sql>
+    <sql id="Base_Column_List_Combine">
+         t1.id, t1.template_id, t1.template_name, t1.template_sn, t1.content, t1.description, t1.status, t1.created_by, t1.created_at, t1.updated_by, t1.updated_at</sql>
+    <select id="selectById" parameterType="Long" resultMap="SysSmsTemplateResult">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_sms_template
+        where id = #{id}
+    </select>
+
+    <select id="selectByTemplateId" parameterType="String" resultMap="SysSmsTemplateResult">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_sms_template
+        where template_id = #{templateId}
+    </select>
+    
+    <select id="selectList" resultMap="SysSmsTemplateResult">
+        select
+        <include refid="Base_Column_List_Combine"/>
+        from sys_sms_template t1
+        <where>
+            <if test="templateName != null and templateName != ''"> and t1.template_name like concat('%', #{templateName}, '%')</if>
+            <if test="templateSn != null and templateSn != ''"> and t1.template_sn = #{templateSn}</if>
+            <if test="status != null and status != ''"> and t1.status = #{status}</if>
+        </where>
+    </select>
+    
+    <insert id="insert" parameterType="com.soar.system.domain.SysSmsTemplate">
+        insert into sys_sms_template
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null">id,</if>
+			<if test="templateId != null and templateId != ''">template_id,</if>
+			<if test="templateName != null and templateName != ''">template_name,</if>
+			<if test="templateSn != null and templateSn != ''">template_sn,</if>
+			<if test="content != null and content != ''">content,</if>
+			<if test="description != null and description != ''">description,</if>
+			<if test="status != null and status != ''">status,</if>
+			<if test="createdBy != null">created_by,</if>
+			<if test="createdAt != null">created_at,</if>
+			<if test="updatedBy != null">updated_by,</if>
+			<if test="updatedAt != null">updated_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="templateId != null and templateId != ''">#{templateId},</if>
+            <if test="templateName != null and templateName != ''">#{templateName},</if>
+            <if test="templateSn != null and templateSn != ''">#{templateSn},</if>
+            <if test="content != null and content != ''">#{content},</if>
+            <if test="description != null and description != ''">#{description},</if>
+            <if test="status != null and status != ''">#{status},</if>
+            <if test="createdBy != null">#{createdBy},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+            <if test="updatedBy != null">#{updatedBy},</if>
+            <if test="updatedAt != null">#{updatedAt},</if>
+        </trim>
+    </insert>
+	 
+    <update id="updateById" parameterType="com.soar.system.domain.SysSmsTemplate">
+        update sys_sms_template
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="templateId != null and templateId != ''">template_id = #{templateId},</if>
+            <if test="templateName != null and templateName != ''">template_name = #{templateName},</if>
+            <if test="templateSn != null and templateSn != ''">template_sn = #{templateSn},</if>
+            <if test="content != null and content != ''">content = #{content},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="createdBy != null">created_by = #{createdBy},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="updatedBy != null">updated_by = #{updatedBy},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+	
+    <delete id="deleteById" parameterType="Long">
+        delete from sys_sms_template where id = #{id}
+    </delete>
+	
+    <delete id="deleteByIds" parameterType="java.util.List">
+        delete from sys_sms_template where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+        #{id}
+        </foreach>
+    </delete>
+    
+</mapper>

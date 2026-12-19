@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soar.system.mapper.SysNoticeFileMapper">
+    
+    <resultMap type="com.soar.system.domain.SysNoticeFile" id="SysNoticeFileResult">
+        <id column="id" property="id"/>
+        <result column="notice" property="notice"/>
+        <result column="title" property="title"/>
+        <result column="name" property="name"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">id, notice, title, name	</sql>
+    <sql id="Base_Column_List_Combine">t1.id, t1.notice, t1.title,t1.name</sql>
+    <select id="selectById" parameterType="Long" resultMap="SysNoticeFileResult">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_notice_file
+        where
+            id = #{id}
+    </select>
+    
+    <select id="selectList" resultMap="SysNoticeFileResult">
+        select
+        <include refid="Base_Column_List_Combine"/>
+        from sys_notice_file t1
+        <where>
+            <if test="notice != null"> t1.notice = #{notice}</if>
+        </where>
+    </select>
+    
+    <insert id="insert" parameterType="com.soar.system.domain.SysNoticeFile">
+        insert into sys_notice_file
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null">id,</if>
+			<if test="notice != null">notice,</if>
+            <if test="title != null">title,</if>
+            <if test="name != null">name,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="notice != null">#{notice},</if>
+            <if test="title != null">#{title},</if>
+            <if test="name != null">#{name},</if>
+        </trim>
+    </insert>
+	 
+    <update id="updateById" parameterType="com.soar.system.domain.SysNoticeFile">
+        update sys_notice_file
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="notice != null">notice = #{notice},</if>
+            <if test="title != null">title = #{title},</if>
+            <if test="name != null">name = #{name},</if>
+        </trim>
+        where id = #{id}
+    </update>
+	
+    <delete id="deleteById" parameterType="Long">
+        delete from sys_notice_file where id = #{id}
+    </delete>
+	
+    <delete id="deleteByIds" parameterType="Long">
+        delete from sys_notice_file where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+        #{id}
+        </foreach>
+    </delete>
+
+    <delete id="deleteByNotice" parameterType="Long">
+        delete from sys_notice_file where notice = #{notice}
+    </delete>
+    
+</mapper>

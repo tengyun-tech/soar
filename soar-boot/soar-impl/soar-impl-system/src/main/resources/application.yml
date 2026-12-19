@@ -1,0 +1,18 @@
+# 项目配置
+project:
+    # 当前模式，dev-开发, prod-产品
+    mode: dev
+    # 文件上传的保存路径
+    profile: ${SOAR_FILE_STORAGE:${user.home}/.soar/files}
+    #是否开启ip真实地址获取
+    address-enabled: true
+    external-url: https://api.example.com
+    project-info:
+        copyright-year: 2022-2023
+        name: XXX平台
+        short-name: XXX
+        #项目版本信息
+        version: "@project.version@"
+        #版权公司信息
+        copyright-company: example.com
+        icp: 宁ICP备xxxxxx号

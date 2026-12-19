@@ -1,0 +1,46 @@
+# Soar Admin App production minimal required config
+# Fill these values before deployment.
+
+spring:
+  profiles:
+    active: prod
+  cloud:
+    nacos:
+      config:
+        enabled: true
+        server-addr: 127.0.0.1:8848
+        file-extension: yaml
+        group: DEFAULT_GROUP
+        namespace:
+      discovery:
+        enabled: true
+        server-addr: 127.0.0.1:8848
+      username: "${SOAR_NACOS_USERNAME:}"
+      password: "${SOAR_NACOS_PASSWORD:}"
+  datasource:
+    druid:
+      url: "${SOAR_DB_URL:}"
+      username: "${SOAR_DB_USERNAME:}"
+      password: "${SOAR_DB_PASSWORD:}"
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      password: "${SOAR_REDIS_PASSWORD:}"
+      database: 0
+
+server:
+  port: 8080
+
+project:
+  mode: prod
+  profile: /data/soar/files
+  external-url: https://api.example.com
+  project-info:
+    name: Soar Admin
+    short-name: Soar
+    copyright-year: 2024-2026
+    copyright-company: example.com
+
+token:
+  secret-key: "${SOAR_TOKEN_SECRET:}"

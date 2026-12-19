@@ -1,0 +1,21 @@
+{
+  "name": "@soar-template/workspace-root",
+  "private": true,
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": "20.19.0",
+    "pnpm": ">=9 <10"
+  },
+  "scripts": {
+    "dev:main": "corepack pnpm --filter main dev",
+    "dev:system": "corepack pnpm --filter system dev",
+    "dev:all": "concurrently \"corepack pnpm dev:system\" \"wait-on tcp:3001\" \"corepack pnpm dev:main\"",
+    "build:main": "corepack pnpm --filter main build",
+    "build:system": "corepack pnpm --filter system build",
+    "typecheck": "corepack pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "wait-on": "^9.0.4"
+  }
+}

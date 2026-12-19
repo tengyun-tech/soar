@@ -1,0 +1,17 @@
+[
+  {
+    "name": "消息",
+    "title": "消息",
+    "path": "/msg/list",
+    "visible": false,
+    "component": "@/views/desktop/MsgList.vue"
+  },
+  {
+    "name": "system_index",
+    "title": "系统首页",
+    "path": "/system/index",
+    "visible": false,
+    "index": true,
+    "component": "system/views/Home"
+  }
+]

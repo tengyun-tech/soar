@@ -1,0 +1,36 @@
+{
+  "name": "system",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 3001 --strictPort",
+    "dev:pro": "vite --port 3001 --strictPort --mode production",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview --port 3001 --strictPort",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json --composite false"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.2",
+    "@soar/component": "workspace:*",
+    "@soar/config": "workspace:*",
+    "@soar/core": "workspace:*",
+    "@soar/http": "workspace:*",
+    "@soar/shared": "workspace:*",
+    "@soar/system-api": "workspace:*",
+    "@soar/system-runtime": "workspace:*",
+    "element-plus": "^2.13.2",
+    "pinia": "^2.3.1",
+    "vue": "^3.5.27",
+    "vue-i18n": "^11.2.8",
+    "vue-router": "^4.6.4"
+  },
+  "devDependencies": {
+    "@types/node": "25.3.0",
+    "@vitejs/plugin-vue": "^6.0.4",
+    "@soar/build": "workspace:*",
+    "typescript": "^5.9.3",
+    "vite": "7.1.7",
+    "vue-tsc": "^3.2.4"
+  }
+}

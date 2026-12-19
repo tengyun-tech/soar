@@ -1,0 +1,32 @@
+{
+  "name": "@soar/assets",
+  "version": "1.0.0",
+  "main": "./dist/index.js",
+  "types": "./dist/types/src/index.d.ts",
+  "scripts": {
+    "build:types": "tsc -b tsconfig.json",
+    "typecheck": "node -e \"console.log('skip typecheck for asset-only package')\""
+  },
+  "typesVersions": {
+    "*": {
+      "*": [
+        "src/*"
+      ]
+    }
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./*": {
+      "types": "./dist/types/*.d.ts",
+      "default": "./src/*"
+    }
+  },
+  "private": false,
+  "publishConfig": {
+    "access": "restricted",
+    "tag": "latest"
+  },
+  "devDependencies": {
+    "vite": "7.1.7"
+  }
+}
